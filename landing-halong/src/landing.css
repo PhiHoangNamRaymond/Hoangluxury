@@ -1051,3 +1051,41 @@
   .lp-cta-footer .lp-footer-bottom { position: relative; border-top: 0; background: rgba(4, 16, 11, .45); }
   .lp-cta-footer .lp-footer-bottom-inner { font-size: 14px; }
 }
+
+
+/* Bấm menu Vehicles / Pricing / FAQ: chừa khoảng trống trên tiêu đề, không để sát
+   header (yêu cầu 19/12/2026). Overview và Experience đã có sẵn khoảng trống. */
+#vehicles, #pricing, #faq { scroll-margin-top: 36px; }
+@media (max-width: 860px) {
+  #vehicles, #pricing, #faq { scroll-margin-top: 12px; }
+}
+
+/* Bấm About: dừng đúng đầu nền xanh (CTA + footer), ngay dưới header (yêu cầu
+   19/12/2026). Trên PC khối này cao tối thiểu bằng màn hình trừ header, để trang
+   còn đủ chỗ cuộn tới; phần CTA giãn ra và nằm giữa, footer ở dưới cùng.
+   scroll-padding-top của trang là 88px: header PC cao 92px (bù +4px), header
+   mobile cao 72px (bù -16px). */
+#about { scroll-margin-top: 4px; }
+@media (max-width: 860px) {
+  #about { scroll-margin-top: -16px; }
+}
+@media (min-width: 601px) {
+  .lp-cta-footer {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 92px);
+    min-height: calc(100svh - 92px);
+  }
+  .lp-cta-footer > section.hlt-booking-showcase-footer.hlt-journey-cta.hlt-journey-cta-route {
+    display: flex !important;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .lp-cta-footer {
+    min-height: calc(100vh - 72px);
+    min-height: calc(100svh - 72px);
+  }
+}

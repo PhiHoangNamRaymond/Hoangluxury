@@ -12,13 +12,13 @@ import footerArtUrl from "./assets/footer-rice-terraces.webp";
    - Mobile: xếp giữa, logo lớn, tranh, nút WhatsApp có icon, vạch vàng, link
      chính sách, © (không có QR).
    Tranh: ảnh ruộng bậc thang Mù Cang Chải của website chính, chỉnh tông xanh.
-   Privacy / Terms chỉ là chữ, không có link (yêu cầu 19/12/2026). id="about": mục About
-   trên menu trượt xuống đây. Style: landing.css (.lp-footer). */
+   Privacy / Terms chỉ là chữ, không có link (yêu cầu 19/12/2026). Mục About trên menu
+   trượt tới khung .lp-cta-footer bọc dải CTA + footer (LandingPage.jsx). Style: landing.css (.lp-footer). */
 export default function LandingFooter({ whatsappHref = whatsappUrl }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="about" className="lp-footer">
+    <footer className="lp-footer">
       <div className="lp-footer-main">
         <img className="lp-footer-art" src={footerArtUrl} alt="" aria-hidden="true" loading="lazy" decoding="async" data-no-skeleton />
 

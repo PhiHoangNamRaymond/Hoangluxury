@@ -119,6 +119,8 @@ p { margin: 0; }
   margin-right: auto;
 }
 .xdl-brand-mark { width: 52px; height: 33px; }
+/* Logo "Xe du lịch" (ảnh, nền trong suốt) thay cho hình núi + chữ (19/12/2026). */
+.xdl-brand-logo { display: block; width: auto; height: 52px; }
 .xdl-brand-text {
   font-size: 24px;
   font-weight: 800;
@@ -166,22 +168,44 @@ p { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   Ảnh băng ngang làm nền (mẫu 19/12/2026): trời sáng bên trái để đặt chữ, xe bên
+   phải. Lớp sáng mờ dần từ trái giúp chữ luôn rõ. Mobile: ảnh cắt quanh xe nằm
+   dưới phần chữ. */
 .xdl-hero {
-  background:
-    radial-gradient(120% 80% at 85% 10%, #dff0ff 0%, transparent 60%),
-    linear-gradient(180deg, #eef7ff 0%, #f7fbff 70%, #fff 100%);
-  padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 4vw, 48px);
+  position: relative;
   overflow: hidden;
+  background: linear-gradient(180deg, #eef7ff 0%, #f7fbff 100%);
+}
+.xdl-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+}
+.xdl-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(244, 249, 255, .9) 0%, rgba(244, 249, 255, .72) 30%, rgba(244, 249, 255, 0) 56%);
+  pointer-events: none;
 }
 .xdl-hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  position: relative;
+  z-index: 2;
+  display: flex;
   align-items: center;
-  gap: clamp(24px, 4vw, 48px);
+  min-height: clamp(360px, 32vw, 500px);
+  padding-block: clamp(32px, 4vw, 56px) clamp(56px, 6vw, 84px);
 }
+.xdl-hero-text { max-width: 560px; }
 .xdl-hero h1 {
-  font-size: clamp(30px, 3.6vw, 48px);
+  font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 800;
   letter-spacing: -.02em;
 }
@@ -193,7 +217,7 @@ p { margin: 0; }
 }
 .xdl-hero-text > p {
   margin-top: 18px;
-  max-width: 34em;
+  max-width: 30em;
   font-size: clamp(16px, 1.3vw, 18px);
 }
 .xdl-hero-actions {
@@ -202,14 +226,6 @@ p { margin: 0; }
   align-items: center;
   gap: 14px 20px;
   margin-top: 26px;
-}
-.xdl-hero-media img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: 70% 60%;
-  border-radius: 24px;
-  box-shadow: 0 20px 40px rgba(18, 35, 58, .18);
 }
 
 /* ---------- Tuyến ---------- */
@@ -351,11 +367,22 @@ p { margin: 0; }
   .xdl-brand-text { font-size: 22px; }
 
   .xdl-hero { text-align: center; }
-  .xdl-hero-inner { grid-template-columns: 1fr; }
+  .xdl-hero::before { display: none; }
+  .xdl-hero-inner { display: block; min-height: 0; padding-block: 28px 18px; }
+  .xdl-hero-text { max-width: none; }
+  .xdl-hero-bg {
+    position: static;
+    width: calc(100% - 32px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 28px;
+    border-radius: 18px;
+    box-shadow: 0 16px 32px rgba(18, 35, 58, .16);
+  }
+  .xdl-brand-logo { height: 44px; }
   .xdl-hero-text > p { margin-inline: auto; }
   .xdl-hero-actions { flex-direction: column; }
   .xdl-hero-actions .xdl-btn { width: min(100%, 380px); }
-  .xdl-hero-media img { border-radius: 18px; }
 
   .xdl-route-grid { grid-template-columns: 1fr; gap: 14px; }
   .xdl-route { grid-template-columns: 40% minmax(0, 1fr); gap: 14px; padding: 10px; }

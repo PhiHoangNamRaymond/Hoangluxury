@@ -446,8 +446,9 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* PC: dải CTA và footer chung một nền núi (mẫu 19/12/2026), xem .lp-cta-footer trong landing.css. */}
-      <div className="lp-cta-footer">
+      {/* PC: dải CTA và footer chung một nền núi (mẫu 19/12/2026), xem .lp-cta-footer trong landing.css.
+          id="about": mục About trên menu dừng đúng đầu nền xanh này. */}
+      <div id="about" className="lp-cta-footer">
       <section className="hlt-booking-showcase-footer hlt-journey-cta hlt-journey-cta-route" aria-labelledby="journey-cta-title">
         <img className="hlt-journey-cta-route-img" src={journeyCtaMountainsUrl} alt="" loading="lazy" decoding="async" data-no-skeleton />
         <span className="hlt-journey-cta-route-shade" aria-hidden="true" />
