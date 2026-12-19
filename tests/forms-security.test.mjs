@@ -103,10 +103,12 @@ test("GAS saves Multi-day and device without shifting Source or overwriting old 
   assert.equal(send({device:"=1+1",journeyType:"Multi-day"}).ok,false);
   assert.equal(send({device:"Mobile",journeyType:"Multi-day",source:"HLT002"}).ok,true);
   assert.equal(send({device:"PC",journeyType:"Round Trip"}).ok,true);
-  assert.deepEqual(rows[1].slice(15,18),["Status","Device","Source"]);
+  assert.deepEqual(rows[1].slice(15,17),["Status","Device"]);
+  assert.deepEqual(rows[1].slice(22,25),["Location Source","Source","Internal Note"],"Source and Internal Note are the last two columns");
   assert.equal(rows[2][16],"");
   assert.equal(rows[3][13],"Multi-day");
-  assert.deepEqual(rows[3].slice(15,18),["New","Mobile","HLT002"]);
+  assert.deepEqual(rows[3].slice(15,17),["New","Mobile"]);
+  assert.deepEqual(rows[3].slice(23,25),["HLT002",""]);
   assert.equal(rows[4][16],"PC");
 });
 test("GAS Booking ID uses HLT source codes and one daily sequence across sources", async () => {
@@ -125,10 +127,10 @@ test("GAS appends context and does not duplicate a retry when IP city changes", 
   const fields = {...booking,proxySecret:secret,requestId:randomUUID(),browser:"Chrome",ipCity:"New York",ipRegion:"New York",ipCountry:"US",locationSource:"Cloudflare IP estimate"};
   assert.equal(f.post(fields).ok,true);
   const rows = f.sheets.get("Bookings").rows;
-  assert.deepEqual(rows[2].slice(19,24),["Chrome","New York","New York","US","Cloudflare IP estimate"]);
+  assert.deepEqual(rows[2].slice(17,25),["","Chrome","New York","New York","US","Cloudflare IP estimate","HLT001",""]);
   assert.equal(f.post({...fields,ipCity:"Boston"}).ok,true);
   assert.equal(rows.length,3);
-  assert.equal(rows[2][20],"New York");
+  assert.equal(rows[2][19],"New York");
 });
 
 test("GAS denies direct writes and deduplicates identical bookings without accepting changed retries",async () => {

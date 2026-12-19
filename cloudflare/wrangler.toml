@@ -11,4 +11,5 @@ routes = [
 # Giữ khớp với Cloudflare Dashboard: mỗi lần `wrangler deploy` ghi đè giá trị trên
 # Dashboard bằng dòng này. Đã bỏ hoangluxury.vercel.app (25/11/2026): project Vercel bị
 # xoá, tên miền đó có thể bị người khác đăng ký lại nên không được nằm trong danh sách.
-FORMS_ALLOWED_ORIGINS = "https://hoangluxury.travel,https://www.hoangluxury.travel"
+# Thêm hoang-luxury-travel.vercel.app (19/12/2026): project Vercel hiện tại của chủ site.
+FORMS_ALLOWED_ORIGINS = "https://hoangluxury.travel,https://www.hoangluxury.travel,https://hoang-luxury-travel.vercel.app"

@@ -24,7 +24,8 @@
  * Cấu hình cột
  * ------------------------------------------------------------------ */
 
-// Tiêu đề cột tab Bookings, đúng thứ tự A -> S trong file mẫu.
+// Tiêu đề cột tab Bookings, đúng thứ tự A -> Y của Sheet đang dùng (cập nhật 19/12/2026):
+// Source và Internal Note là 2 cột cuối cùng.
 const BOOKING_HEADERS = [
   "Booking ID",            // A
   "Submitted At",          // B
@@ -43,13 +44,14 @@ const BOOKING_HEADERS = [
   "Note (Special Requirements)", // O
   "Status",                // P
   "Device",                // Q
-  "Source",                // R
-  "Internal Note",         // S
-  "Browser (estimated)",   // T
-  "IP City (estimated)",   // U
-  "IP Region (estimated)", // V
-  "IP Country (estimated)",// W
-  "Location Source",       // X
+  "Browser language",      // R
+  "Browser (estimated)",   // S
+  "IP City (estimated)",   // T
+  "IP Region (estimated)", // U
+  "IP Country (estimated)",// V
+  "Location Source",       // W
+  "Source",                // X
+  "Internal Note",         // Y
 ];
 
 // Tiêu đề cột tab Feedback, đúng thứ tự A -> D trong file mẫu.
@@ -189,13 +191,14 @@ function saveBooking_(data) {
       safeCell_(data.requirements),                            // O
       "New",                                                   // P
       data.device || "",                                       // Q (blank for older website builds)
-      source,                                                  // R
-      "",                                                      // S
-      safeCell_(data.browser || "Unknown"),                     // T
-      safeCell_(data.ipCity || "Unknown"),                      // U
-      safeCell_(data.ipRegion || "Unknown"),                    // V
-      safeCell_(data.ipCountry || "Unknown"),                   // W
-      safeCell_(data.locationSource || "Unavailable"),          // X
+      safeCell_(data.browserLanguage),                          // R (trống nếu proxy chưa gửi)
+      safeCell_(data.browser || "Unknown"),                     // S
+      safeCell_(data.ipCity || "Unknown"),                      // T
+      safeCell_(data.ipRegion || "Unknown"),                    // U
+      safeCell_(data.ipCountry || "Unknown"),                   // V
+      safeCell_(data.locationSource || "Unavailable"),          // W
+      source,                                                  // X
+      "",                                                      // Y Internal Note (nhân viên tự ghi)
     ];
 
     const targetRow = Math.max(sheet.getLastRow() + 1, headerRow + 1);
@@ -218,7 +221,7 @@ function formatBookingRow_(sheet, firstRow, rowCount) {
   sheet.getRange(firstRow, 6, rowCount, 1).setNumberFormat("0");                 // Passengers
   sheet.getRange(firstRow, 7, rowCount, 1).setNumberFormat("@");                 // Luggage
   sheet.getRange(firstRow, 8, rowCount, 2).setNumberFormat("dd/MM/yyyy");        // Departure / Return
-  sheet.getRange(firstRow, 10, rowCount, 10).setNumberFormat("@");               // J -> S
+  sheet.getRange(firstRow, 10, rowCount, 16).setNumberFormat("@");               // J -> Y
 }
 
 /* ------------------------------------------------------------------ *
@@ -541,7 +544,7 @@ function validateFieldBounds_(data) {
     feedback:4000, experience:4000, rating:1, source:20, website:300,
     submittedFrom:2048, clientTimestamp:40, form:20, noFlight:5,
     proxySecret:256, requestId:36, browser:120, ipCity:120, ipRegion:120,
-    ipCountry:120, locationSource:40,
+    ipCountry:120, locationSource:40, browserLanguage:40,
     sourceForm:20, category:20, status:3, page:200, occurredAt:40, reportId:36 };
   Object.keys(data).forEach(function (key) {
     if (!Object.prototype.hasOwnProperty.call(limits, key) ||
@@ -572,7 +575,7 @@ function securityHash_(value) {
 }
 
 function requestFingerprint_(data) {
-  const ignored = ["proxySecret", "requestId", "submittedFrom", "clientTimestamp", "browser", "ipCity", "ipRegion", "ipCountry", "locationSource"];
+  const ignored = ["proxySecret", "requestId", "submittedFrom", "clientTimestamp", "browser", "ipCity", "ipRegion", "ipCountry", "locationSource", "browserLanguage"];
   const fields = Object.keys(data).filter(function (key) { return ignored.indexOf(key) < 0; }).sort()
     .map(function (key) { return [key, String(data[key])]; });
   return securityHash_(JSON.stringify(fields));

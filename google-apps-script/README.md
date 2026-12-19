@@ -25,7 +25,8 @@ Không cần link mời/token và không xác minh ID có thuộc một booking 
    khởi điểm cần owner duyệt; đừng nâng vô hạn để xử lý lỗi. Không lấy IP từ browser.
 6. Chạy `setupSheets` trong editor, cấp quyền cho tài khoản vận hành. Trong tab
    Bookings, Q đổi từ **Assigned Driver** thành **Device** (`PC`/`Mobile` cho đơn mới);
-   **Source** vẫn ở R. Script không sửa giá trị Q của đơn cũ. Nếu Q đang lưu tên
+   thứ tự cột từ R (19/12/2026): R Browser language, S Browser, T–V IP City/Region/Country,
+   W Location Source, **X Source**, **Y Internal Note** (2 cột cuối). Script không sửa giá trị Q của đơn cũ. Nếu Q đang lưu tên
    tài xế, sao lưu dữ liệu đó trước để không nhầm với thiết bị. `setupBookingsSheet`
    cũng cập nhật danh sách **Journey Type** có `Multi-day`. Feedback A–D không đổi.
    Request hợp lệ đầu tiên tạo tab **Form Requests**

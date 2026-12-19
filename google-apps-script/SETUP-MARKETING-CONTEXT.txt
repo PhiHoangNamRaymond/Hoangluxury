@@ -3,9 +3,9 @@ BOOKING CONTEXT - HUONG DAN CAU HINH
 Trang thai: ma nguon da chuan bi; CHUA thay doi Sheet, Cloudflare hay hosting that.
 Chi lay boi canh luc GUI BOOKING, khong theo doi moi luot truy cap.
 Country cot D la khach tu chon. IP Country la vi tri ket noi uoc luong.
-PC/Mobile cot Q nhu truoc (tablet tinh Mobile). R Source, S Internal Note giu nguyen.
-Them T Browser (estimated), U IP City (estimated), V IP Region (estimated),
-W IP Country (estimated, ma US/VN...), X Location Source.
+PC/Mobile cot Q nhu truoc (tablet tinh Mobile). Thu tu tu R (cap nhat 19/12/2026):
+R Browser language, S Browser (estimated), T IP City (estimated), U IP Region (estimated),
+V IP Country (estimated, ma US/VN...), W Location Source, X Source, Y Internal Note.
 Khong xac dinh duoc: Unknown. VPN/mobile network co the lam sai vi tri.
 Khong luu IP tho trong Sheet. Cloudflare van xu ly du lieu ket noi cua ho.
 
