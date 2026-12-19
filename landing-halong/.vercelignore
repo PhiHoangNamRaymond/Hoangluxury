@@ -1,0 +1,5 @@
+# Chỉ tải lên bản build tĩnh + cấu hình Vercel. Không tải mã nguồn, .env hay
+# package.json (không có package.json thì Vercel không chạy bước build).
+/*
+!dist
+!vercel.json

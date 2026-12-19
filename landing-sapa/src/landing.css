@@ -1,0 +1,955 @@
+/* CSS riêng của landing Hà Nội – Sa Pa. Nạp SAU src/styles/index.css của website
+   chính (không sửa file nào ở đó). Chỉ thêm form popup "Request Availability"
+   theo mẫu mobile 19/12/2026 và vài chỉnh nhỏ cho header của landing. */
+
+:root {
+  --lp-ink: #1c2925;
+  --lp-text: #2b2a26;
+  --lp-muted: #6f675a;
+  --lp-gold: #b8913f;
+  --lp-gold-deep: #a07a2c;
+  --lp-line: #e2d3b6;
+  --lp-cream: #fbf6ec;
+  --lp-field: #fffdf8;
+  --lp-selected: #f8ebcd;
+  --lp-error: #b3261e;
+}
+
+/* Nút mở form là <a href="#request-availability">: giữ con trỏ tay như link thường. */
+.hlt-landing-site [aria-haspopup="dialog"] {
+  cursor: pointer;
+}
+
+/* Header landing có 6 mục ngắn, không có menu thả xuống. */
+@media (min-width: 1081px) {
+  .hlt-landing-site #primary-navigation.hlt-nav {
+    gap: clamp(18px, 2vw, 34px);
+  }
+}
+
+/* ---------- Popup ---------- */
+.lp-modal-open,
+.lp-modal-open body {
+  overflow: hidden;
+}
+
+.lp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 14, 12, 0.58);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: lp-fade 0.22s ease-out;
+}
+
+.lp-modal-sheet {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: min(920px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: var(--lp-cream);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  color: var(--lp-text);
+  font-family: "Cormorant", Georgia, serif;
+  overflow: hidden;
+  animation: lp-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lp-modal-scroll {
+  /* Dãy núi mờ phía trên như mẫu; cuộn cùng nội dung (background-attachment: local). */
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 600 160%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23cfc5b3%27 stop-opacity=%27.55%27/%3E%3Cstop offset=%271%27 stop-color=%27%23cfc5b3%27 stop-opacity=%270%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%27M0 92 60 64l48 18 70-46 66 40 54-26 72 44 64-30 62 28 54-22 50 20v70H0Z%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M0 112 74 86l58 16 80-34 70 30 60-18 76 28 70-22 60 16 52-12v50H0Z%27 fill=%27url(%23g)%27/%3E%3C/svg%3E") top / 100% 190px no-repeat local;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 26px clamp(20px, 5vw, 44px) 28px;
+}
+
+.lp-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lp-ink);
+  cursor: pointer;
+}
+
+.lp-modal-close:hover,
+.lp-modal-close:focus-visible {
+  background: rgba(28, 41, 37, 0.08);
+}
+
+.lp-modal-close .lp-icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+
+.lp-modal-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.lp-modal-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+}
+
+.lp-modal-head h2 {
+  margin: 0;
+  color: var(--lp-ink);
+  font-family: "Cormorant", Georgia, serif;
+  font-size: clamp(28px, 6.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.lp-modal-head p {
+  margin: 6px 0 0;
+  color: var(--lp-ink);
+  font-size: clamp(19px, 4.6vw, 22px);
+  font-weight: 500;
+}
+
+/* ---------- Trường nhập ---------- */
+.lp-form {
+  display: grid;
+  gap: 14px;
+}
+
+.lp-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lp-label {
+  display: block;
+  padding: 0;
+  color: var(--lp-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lp-req {
+  color: var(--lp-gold-deep);
+  font-size: 0.85em;
+  vertical-align: top;
+}
+
+.lp-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 9px;
+  background: var(--lp-field);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.lp-control:focus-within {
+  border-color: var(--lp-gold);
+  box-shadow: 0 0 0 3px rgba(184, 145, 63, 0.18);
+}
+
+.is-invalid .lp-control,
+.lp-field.is-invalid .lp-control {
+  border-color: var(--lp-error);
+}
+
+.lp-control input,
+.lp-control select {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--lp-text);
+  /* ≥16px để iPhone không tự phóng to khi chạm vào ô */
+  font: 500 19px/1.2 "Cormorant", Georgia, serif;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.lp-control input::placeholder {
+  color: #8a8172;
+  opacity: 1;
+}
+
+.lp-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--lp-gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lp-select .lp-icon-chevron,
+.lp-dial .lp-icon-chevron {
+  width: 22px;
+  height: 22px;
+  stroke: var(--lp-ink);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.lp-select select {
+  cursor: pointer;
+}
+
+/* Ô ngày: chữ giữ chỗ riêng ("Select date"), bấm chỗ nào cũng mở lịch. */
+.lp-date input {
+  position: relative;
+  cursor: pointer;
+}
+
+.lp-date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lp-date:not(.has-value) input:not(:focus) {
+  color: transparent;
+}
+
+.lp-placeholder {
+  position: absolute;
+  left: 50px;
+  right: 14px;
+  color: #8a8172;
+  font-size: 19px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.lp-date.has-value .lp-placeholder,
+.lp-date input:focus + .lp-placeholder {
+  display: none;
+}
+
+.lp-hint {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.lp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.lp-luggage-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: -6px;
+  font-size: 15px;
+}
+
+.lp-luggage-hint .lp-icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* ---------- 4 lựa chọn dịch vụ ---------- */
+.lp-option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.lp-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 10px 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 10px;
+  background: var(--lp-field);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.lp-option:hover {
+  border-color: #d2bb8b;
+}
+
+.lp-option.is-selected {
+  border-color: var(--lp-gold);
+  background: var(--lp-selected);
+}
+
+.lp-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lp-option:focus-within {
+  box-shadow: 0 0 0 3px rgba(184, 145, 63, 0.22);
+}
+
+.lp-radio {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #b5ad9f;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lp-option.is-selected .lp-radio {
+  border-color: var(--lp-ink);
+  background: radial-gradient(circle, var(--lp-ink) 0 5.5px, #fff 6.5px);
+}
+
+.lp-option-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lp-option-text strong {
+  color: var(--lp-ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.lp-option-text span {
+  color: var(--lp-gold-deep);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ---------- Số WhatsApp ---------- */
+.lp-phone {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.62fr) 1fr;
+  gap: 14px;
+}
+
+.lp-dial {
+  gap: 10px;
+}
+
+.lp-dial .lp-icon-wa {
+  width: 26px;
+  height: 26px;
+}
+
+.lp-dial-code {
+  flex: 1;
+  color: var(--lp-text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.lp-dial select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lp-phone-number {
+  padding-left: 18px;
+}
+
+/* ---------- Gửi ---------- */
+.lp-turnstile:empty,
+.lp-turnstile > div:empty {
+  display: none;
+}
+
+.lp-turnstile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.lp-form-alert {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fbeae8;
+  color: var(--lp-error);
+  font: 600 16px/1.35 "Lato", Arial, sans-serif;
+  text-align: center;
+}
+
+.lp-form-alert.is-info {
+  background: #f3ecdc;
+  color: var(--lp-ink);
+}
+
+.lp-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #c49a48 0%, #b08635 100%);
+  box-shadow: 0 8px 20px rgba(160, 122, 44, 0.28);
+  color: #fff;
+  font: 700 23px/1 "Cormorant", Georgia, serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.lp-submit:hover {
+  filter: brightness(1.05);
+}
+
+.lp-submit:active {
+  transform: translateY(1px);
+}
+
+.lp-submit:disabled {
+  cursor: wait;
+  filter: saturate(0.6);
+}
+
+.lp-submit .lp-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #fff;
+  fill: #fff;
+  stroke-width: 1.4;
+}
+
+.lp-note {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 0;
+  color: var(--lp-text);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.lp-note .lp-icon {
+  margin-top: 1px;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Đã gửi ---------- */
+.lp-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 8px 0 6px;
+  text-align: center;
+}
+
+.lp-success > .lp-icon-check {
+  width: 64px;
+  height: 64px;
+  stroke-width: 1.4;
+}
+
+.lp-success h3 {
+  margin: 0;
+  color: var(--lp-ink);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.lp-success p {
+  max-width: 440px;
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.lp-success-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lp-gold-deep);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lp-success-wa .lp-icon {
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes lp-fade {
+  from { opacity: 0; }
+}
+
+@keyframes lp-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* Mobile: popup dạng tấm trượt từ đáy màn hình như mẫu. */
+@media (max-width: 600px) {
+  .lp-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .lp-modal-sheet {
+    width: 100%;
+    max-height: calc(100dvh - 64px);
+    border-radius: 28px 28px 0 0;
+    animation-name: lp-slide;
+  }
+
+  .lp-modal-scroll {
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .lp-modal-close {
+    top: 14px;
+    right: 12px;
+  }
+
+  .lp-modal-logo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .lp-form {
+    gap: 12px;
+  }
+
+  .lp-label {
+    font-size: 19px;
+  }
+
+  .lp-option-grid {
+    gap: 10px 12px;
+  }
+
+  .lp-option {
+    gap: 10px;
+    min-height: 66px;
+    padding: 8px 10px;
+  }
+
+  .lp-radio {
+    width: 22px;
+    height: 22px;
+  }
+
+  .lp-option-text strong {
+    font-size: 17px;
+  }
+
+  .lp-option-text span {
+    font-size: 16.5px;
+  }
+
+  .lp-row {
+    gap: 12px;
+  }
+
+  .lp-control {
+    gap: 9px;
+    padding: 0 11px;
+  }
+
+  .lp-control input,
+  .lp-control select,
+  .lp-dial-code,
+  .lp-placeholder {
+    font-size: 17.5px;
+  }
+
+  .lp-placeholder {
+    left: 44px;
+  }
+
+  .lp-phone {
+    grid-template-columns: 116px 1fr;
+    gap: 10px;
+  }
+
+  .lp-luggage-hint {
+    font-size: 13.5px;
+  }
+
+  .lp-submit {
+    font-size: 21px;
+  }
+
+  .lp-note {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .lp-option-text strong { font-size: 15.5px; }
+  .lp-option-text span { font-size: 15px; }
+  .lp-row { grid-template-columns: 1fr; }
+  .lp-luggage-hint { justify-content: flex-start; }
+}
+
+@keyframes lp-slide {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-modal,
+  .lp-modal-sheet {
+    animation: none;
+  }
+}
+
+/* ---------- Bảng giá landing (mẫu 19/12/2026): không hiện giá ----------
+   Vạch kim cương dưới tên gói, mô tả một đoạn, link "Get a quote →" mở form
+   với gói tương ứng. */
+.hlt-landing-site .lp-option-divider {
+  position: relative;
+  align-self: stretch;
+  height: 9px;
+  margin: 6px clamp(10px, 1.4vw, 22px) 12px;
+}
+.hlt-landing-site .lp-option-divider::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 161, 90, .75), transparent);
+}
+.hlt-landing-site .lp-option-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--lp-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.hlt-landing-site .hlt-journey-option .lp-option-text {
+  flex: 1;
+  max-width: 24ch;
+  font-size: clamp(13px, 1vw, 15px);
+}
+.hlt-landing-site .lp-option-quote {
+  margin-top: clamp(12px, 1.2vw, 18px);
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+  color: var(--lp-gold-deep);
+  text-decoration: none;
+}
+.hlt-landing-site .hlt-journey-option.is-featured .lp-option-quote {
+  color: #d9b14a;
+}
+.hlt-landing-site .lp-option-quote:hover,
+.hlt-landing-site .lp-option-quote:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Điện thoại: CSS trang tuyến chia mỗi thẻ 4 hàng con (icon, tên, giá, mô tả) để
+   2 thẻ cùng hàng thẳng nhau. Thẻ landing có 5 phần (icon, tên, vạch, mô tả,
+   "Get a quote"), giữ 4 hàng thì link bị đè lên mô tả (báo 19/12/2026). */
+@media (max-width: 600px) {
+  .hlt-landing-site .hlt-journey-options .hlt-journey-option {
+    grid-row: span 5;
+  }
+  .hlt-landing-site .hlt-journey-options .lp-option-divider {
+    margin: 4px 8px 8px;
+  }
+  .hlt-landing-site .hlt-journey-options .hlt-journey-option .lp-option-text {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .hlt-landing-site .hlt-journey-options .lp-option-quote {
+    align-self: end;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+}
+
+/* Mẫu mobile 19/12/2026 cho "Choose Your Transfer": thẻ chỉ có icon, tên, mô tả;
+   bỏ vạch kim cương và link "Get a quote"; nút dưới ghi "Chat On WhatsApp".
+   Máy tính giữ nguyên. */
+.hlt-landing-site .lp-label-mobile { display: none; }
+@media (max-width: 600px) {
+  .hlt-landing-site .hlt-journey-options .lp-option-divider,
+  .hlt-landing-site .hlt-journey-options .lp-option-quote { display: none; }
+  .hlt-landing-site .hlt-journey-options .hlt-journey-option h3 { margin-bottom: 8px; }
+  .hlt-landing-site .lp-label-desktop { display: none; }
+  .hlt-landing-site .lp-label-mobile { display: inline; }
+}
+
+/* Hero máy tính: chỉ còn một nút WhatsApp, rộng vừa chữ thay vì kéo dài cả cụm
+   (yêu cầu 19/12/2026). Điện thoại giữ nút rộng hết hàng. */
+@media (min-width: 861px) {
+  .hlt-landing-site .hlt-journey-hero .hlt-journey-actions {
+    width: auto;
+  }
+  .hlt-landing-site .hlt-journey-hero .hlt-journey-actions .hlt-btn {
+    flex: 0 0 auto;
+    padding-inline: clamp(28px, 2.4vw, 40px);
+  }
+}
+
+/* ---------- Footer (mẫu PC + mobile 19/12/2026) ---------- */
+.lp-footer {
+  position: relative;
+  background: #0b1d17;
+  color: #e9dcc0;
+  overflow: hidden;
+}
+.lp-footer-main { position: relative; }
+/* Tranh núi + ruộng bậc thang ở giữa, mờ dần hai bên để chữ và QR nổi rõ. */
+.lp-footer-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24%;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  opacity: .75;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  pointer-events: none;
+}
+.lp-footer-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: clamp(26px, 3vw, 38px);
+}
+.lp-footer-brand { max-width: 360px; }
+.lp-footer-logo { display: flex; align-items: center; gap: 14px; }
+.lp-footer-logo img { width: 72px; height: 72px; object-fit: contain; }
+.lp-footer-wordmark {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--hlt-font-family);
+  line-height: 1.05;
+  color: #d9b46a;
+  text-transform: uppercase;
+}
+.lp-footer-wordmark strong { font-size: 30px; font-weight: 600; letter-spacing: .16em; }
+.lp-footer-wordmark span { margin-top: 4px; font-size: 14px; letter-spacing: .14em; }
+.lp-footer-brand p {
+  margin: 16px 0 0;
+  font-family: var(--hlt-font-family);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.4;
+  color: #f1e6cc;
+}
+.lp-footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lp-footer-qr {
+  display: block;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+}
+.lp-footer-qr img { display: block; width: 104px; height: 104px; }
+.lp-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 24px;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #c29226 0%, #d9b14a 48%, #f3d585 71%, #dab74f 87%, #c7972b 100%);
+  font-family: var(--hlt-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #17130a;
+}
+.lp-footer-btn:hover,
+.lp-footer-btn:focus-visible { filter: brightness(1.06); }
+/* PC: nút nhỏ dưới QR không có icon (theo mẫu); mobile hiện icon. */
+.lp-footer-btn-icon { display: none; width: 30px; height: 30px; fill: currentColor; }
+
+.lp-footer-bottom {
+  position: relative;
+  border-top: 1px solid rgba(197, 161, 90, .45);
+  background: #08150f;
+}
+.lp-footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  font-family: var(--hlt-font-family);
+  font-size: 15px;
+  color: #e9dcc0;
+}
+.lp-footer-copy { margin: 0; }
+.lp-footer-legal { display: flex; align-items: center; gap: 14px; margin: 0; }
+.lp-footer-legal span { color: rgba(233, 220, 192, .6); }
+/* Privacy / Terms chỉ là chữ (19/12/2026), giữ màu như link cũ. */
+.lp-footer-legal .lp-footer-legal-item { color: inherit; }
+
+@media (max-width: 600px) {
+  .lp-footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 28px 0;
+    text-align: center;
+  }
+  .lp-footer-brand { max-width: none; }
+  .lp-footer-logo { flex-direction: column; gap: 10px; }
+  .lp-footer-logo img { width: 96px; height: 96px; }
+  .lp-footer-wordmark { align-items: center; }
+  .lp-footer-wordmark strong { font-size: 34px; }
+  .lp-footer-wordmark span { font-size: 15px; margin-top: 6px; }
+  .lp-footer-brand p { margin: 16px auto 0; max-width: 20em; font-size: 19px; }
+  /* Tranh nằm giữa chữ và nút, mờ trên/dưới. */
+  .lp-footer-art {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 190px;
+    margin: 14px 0 0;
+    order: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+  }
+  .lp-footer-main { display: flex; flex-direction: column; }
+  .lp-footer-main .lp-footer-inner { display: contents; }
+  .lp-footer-brand { order: -1; padding: 28px 16px 0; }
+  .lp-footer-contact { order: 1; padding: 6px 16px 22px; }
+  .lp-footer-qr { display: none; }
+  .lp-footer-btn {
+    align-self: stretch;
+    min-height: 58px;
+    border-radius: 10px;
+    font-size: 19px;
+    gap: 14px;
+  }
+  .lp-footer-btn-icon { display: block; }
+  .lp-footer-bottom { border-top: 0; background: transparent; }
+  .lp-footer-bottom-inner {
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-inline: 16px;
+    padding: 16px 0 22px;
+    border-top: 1px solid rgba(197, 161, 90, .7);
+    font-size: 17px;
+  }
+  .lp-footer-bottom .hlt-container { width: auto; }
+}
+
+/* ---------- PC: CTA + footer chung một nền núi (mẫu 19/12/2026, lần 2) ----------
+   Ảnh núi và lớp phủ của dải CTA (absolute, z-index âm) được neo vào khung bọc
+   .lp-cta-footer thay cho section, nên phủ kín cả phần footer bên dưới. Footer
+   trong suốt, không tranh ruộng bậc thang, dưới QR là chữ thay cho nút.
+   Mobile (<=600px) giữ thiết kế cũ. */
+.lp-footer-qr-caption { display: none; }
+
+@media (min-width: 601px) {
+  .lp-cta-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0b1d17;
+  }
+  .lp-cta-footer > section.hlt-booking-showcase-footer.hlt-journey-cta.hlt-journey-cta-route {
+    position: static !important;
+    isolation: auto;
+    overflow: visible;
+    background-color: transparent !important;
+  }
+  .lp-cta-footer .lp-footer { position: static; overflow: visible; background: transparent; }
+  .lp-cta-footer .lp-footer-main { position: static; }
+  .lp-cta-footer .lp-footer-art,
+  .lp-cta-footer .lp-footer-btn { display: none; }
+  .lp-cta-footer .lp-footer-inner {
+    border-top: 1px solid rgba(197, 161, 90, .42);
+    padding-block: clamp(26px, 2.6vw, 34px) clamp(22px, 2.2vw, 30px);
+  }
+  .lp-cta-footer .lp-footer-logo img { width: 56px; height: 56px; }
+  .lp-cta-footer .lp-footer-wordmark strong { font-size: 24px; }
+  .lp-cta-footer .lp-footer-wordmark span { font-size: 12px; }
+  .lp-cta-footer .lp-footer-brand p { margin-top: 12px; font-size: 16px; }
+  .lp-cta-footer .lp-footer-contact { gap: 8px; }
+  .lp-cta-footer .lp-footer-qr { padding: 5px; border-radius: 4px; }
+  .lp-cta-footer .lp-footer-qr img { width: 92px; height: 92px; }
+  .lp-footer-qr-caption {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    color: #e9dcc0;
+  }
+  .lp-cta-footer .lp-footer-bottom { position: relative; border-top: 0; background: rgba(4, 16, 11, .45); }
+  .lp-cta-footer .lp-footer-bottom-inner { font-size: 14px; }
+}

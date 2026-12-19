@@ -1,0 +1,392 @@
+/* Trang "Xe du lịch" (tiếng Việt) – theo mẫu 19/12/2026. Trang tĩnh, không build. */
+:root {
+  --ink: #12233a;
+  --text: #3d4a5c;
+  --green: #1f7a4d;
+  --green-soft: #e8f5ec;
+  --blue: #1c6fd1;
+  --blue-deep: #1459ad;
+  --line: #dde6ef;
+  --bg: #f4f9fd;
+  --radius: 16px;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.2; }
+p { margin: 0; }
+
+.xdl-wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- Nút ---------- */
+.xdl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 26px 8px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.xdl-btn-zalo {
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 8px 20px rgba(28, 111, 209, .28);
+}
+.xdl-btn-zalo:hover,
+.xdl-btn-zalo:focus-visible { background: var(--blue-deep); transform: translateY(-1px); }
+.xdl-btn-zalo:focus-visible { outline: 3px solid #9cc6f5; outline-offset: 2px; }
+.xdl-btn-sm { min-height: 42px; padding: 5px 18px 5px 7px; font-size: 15px; gap: 9px; }
+
+/* Ô trắng chữ "Zalo" thay cho logo, kèm vạch ngăn như mẫu. */
+.xdl-zalo-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 46px;
+  height: 34px;
+  padding: 0 8px;
+  margin-right: 10px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.xdl-zalo-badge::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(255, 255, 255, .55);
+}
+.xdl-btn-sm .xdl-zalo-badge { min-width: 40px; height: 30px; font-size: 13px; margin-right: 8px; }
+.xdl-btn-sm .xdl-zalo-badge::after { right: -9px; }
+
+.xdl-phone {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 16px;
+}
+.xdl-phone strong { color: var(--ink); white-space: nowrap; }
+.xdl-phone:hover strong,
+.xdl-phone:focus-visible strong { color: var(--blue); text-decoration: underline; }
+
+/* ---------- Header ---------- */
+.xdl-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.xdl-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+}
+.xdl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  margin-right: auto;
+}
+.xdl-brand-mark { width: 52px; height: 33px; }
+.xdl-brand-text {
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--green);
+  letter-spacing: -.02em;
+}
+.xdl-nav { display: flex; gap: 28px; }
+.xdl-nav a {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.xdl-nav a:hover,
+.xdl-nav a:focus-visible { color: var(--blue); }
+
+.xdl-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.xdl-menu-toggle span {
+  display: block;
+  height: 2.5px;
+  margin: 5px 0;
+  border-radius: 2px;
+  background: var(--green);
+}
+.xdl-mobile-menu {
+  display: grid;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.xdl-mobile-menu[hidden] { display: none; }
+.xdl-mobile-menu a {
+  padding: 14px 20px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Hero ---------- */
+.xdl-hero {
+  background:
+    radial-gradient(120% 80% at 85% 10%, #dff0ff 0%, transparent 60%),
+    linear-gradient(180deg, #eef7ff 0%, #f7fbff 70%, #fff 100%);
+  padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 4vw, 48px);
+  overflow: hidden;
+}
+.xdl-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+.xdl-hero h1 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.xdl-hero h1 em {
+  display: block;
+  margin-top: 6px;
+  font-style: italic;
+  color: var(--green);
+}
+.xdl-hero-text > p {
+  margin-top: 18px;
+  max-width: 34em;
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+.xdl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 26px;
+}
+.xdl-hero-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 70% 60%;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(18, 35, 58, .18);
+}
+
+/* ---------- Tuyến ---------- */
+.xdl-routes { padding: clamp(36px, 5vw, 64px) 0 clamp(24px, 3vw, 36px); }
+.xdl-section-title {
+  text-align: center;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.xdl-route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.xdl-route {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(18, 35, 58, .06);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.xdl-route:hover,
+.xdl-route:focus-visible {
+  transform: translateY(-2px);
+  border-color: #b9d4f1;
+  box-shadow: 0 12px 26px rgba(18, 35, 58, .1);
+}
+.xdl-route img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.xdl-route h3 { font-size: clamp(20px, 2vw, 26px); font-weight: 700; }
+.xdl-swap { color: var(--green); font-weight: 600; }
+.xdl-route p { margin-top: 8px; font-size: 15px; }
+
+.xdl-other-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: var(--ink);
+  font-size: 15px;
+}
+.xdl-other-route svg { flex: none; width: 22px; height: 22px; fill: var(--green); }
+.xdl-other-route strong { color: var(--green); }
+
+/* ---------- Điểm mạnh ---------- */
+.xdl-features { padding: clamp(12px, 2vw, 20px) 0; }
+.xdl-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.xdl-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.xdl-feature svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xdl-feature strong { display: block; color: var(--ink); font-size: 16px; }
+.xdl-feature span { display: block; font-size: 14px; }
+
+/* ---------- Kêu gọi đặt xe ---------- */
+.xdl-cta { padding: clamp(24px, 4vw, 48px) 0 clamp(36px, 5vw, 64px); }
+.xdl-cta-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 3.5vw, 40px);
+  border-radius: 20px;
+  background: linear-gradient(110deg, #e7f2ff 0%, #eef9f1 100%);
+  border: 1px solid #d5e6f7;
+}
+.xdl-cta-box h2 { font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; }
+.xdl-cta-box p { margin-top: 6px; }
+.xdl-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+/* ---------- Footer ---------- */
+.xdl-footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  background: #f8fafc;
+  font-size: 15px;
+}
+.xdl-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+.xdl-footer-brand strong { color: var(--ink); }
+.xdl-footer a { font-weight: 700; color: var(--blue); text-decoration: none; }
+
+/* Nút Zalo dính đáy: chỉ trên điện thoại. */
+.xdl-sticky { display: none; }
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 860px) {
+  .xdl-nav,
+  .xdl-header-cta { display: none; }
+  .xdl-menu-toggle { display: block; }
+  .xdl-header-inner { min-height: 60px; }
+  .xdl-brand-text { font-size: 22px; }
+
+  .xdl-hero { text-align: center; }
+  .xdl-hero-inner { grid-template-columns: 1fr; }
+  .xdl-hero-text > p { margin-inline: auto; }
+  .xdl-hero-actions { flex-direction: column; }
+  .xdl-hero-actions .xdl-btn { width: min(100%, 380px); }
+  .xdl-hero-media img { border-radius: 18px; }
+
+  .xdl-route-grid { grid-template-columns: 1fr; gap: 14px; }
+  .xdl-route { grid-template-columns: 40% minmax(0, 1fr); gap: 14px; padding: 10px; }
+  .xdl-route p { font-size: 14px; }
+
+  .xdl-other-route { justify-content: flex-start; text-align: left; }
+  .xdl-feature-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  .xdl-cta-box { flex-direction: column; text-align: center; }
+  .xdl-cta-actions { width: 100%; }
+  .xdl-cta-actions .xdl-btn { width: min(100%, 380px); }
+
+  /* Chừa chỗ cho nút dính đáy. */
+  body { padding-bottom: 84px; }
+  .xdl-sticky {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 -6px 18px rgba(18, 35, 58, .08);
+  }
+  .xdl-sticky .xdl-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .xdl-btn, .xdl-route { transition: none; }
+}
+
+.xdl-nowrap { white-space: nowrap; }

@@ -1,0 +1,63 @@
+# Landing page quảng cáo Hà Nội – Sa Pa: https://vn.hoangluxurytravel.com
+# Thư mục trên Hostinger: domains/hoangluxurytravel.com/public_html/vn/
+# File này chỉ dùng cho landing, không liên quan .htaccess của website chính.
+
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  # connect-src gồm https://hoangluxury.travel vì form gửi tới forms proxy /api/forms của
+  # website chính. Các tên miền Google Ads để GTM gắn được thẻ chuyển đổi quảng cáo.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://hoangluxury.travel https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com https://td.doubleclick.net https://www.googletagmanager.com; upgrade-insecure-requests"
+
+  # Không index toàn bộ subdomain nhưng vẫn cho bot theo link (yêu cầu SEO 19/12/2026).
+  # Gửi cả header để áp dụng cho file không phải HTML (ảnh, PDF…).
+  Header always set X-Robots-Tag "noindex, follow"
+
+  # Nội dung HTML thay đổi theo ngôn ngữ trình duyệt (khách tiếng Việt nhận trang
+  # /unavailable/), nên không được lưu cache dùng chung giữa các khách.
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-cache, private"
+    Header always merge Vary "Accept-Language"
+  </FilesMatch>
+  # File build có mã băm trong tên (index-AbC123xy.js): lưu cache lâu.
+  # Dùng FilesMatch thay cho <If> để chạy được cả trên LiteSpeed của Hostinger.
+  <FilesMatch "-[A-Za-z0-9_-]{8,}\.(?:js|css|png|jpe?g|webp|avif|svg|woff2?)$">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Không bao giờ phục vụ mã nguồn, env hay file cấu hình nếu lỡ tải lên.
+<FilesMatch "(?i)(^\.|\.(?:env|sql|gs|log|pem|key|p12|pfx|dump|backup|zip|map|php\d?|phtml)$|^(?:package(?:-lock)?\.json|README\.md|vite\.config\.js)$)">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteBase /
+
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+RewriteRule ^(?:src|scripts|node_modules|wp-admin|wp-includes|wp-content|wp-json)(?:/|$) - [F,L,NC]
+
+# Chặn khách có ngôn ngữ trình duyệt ưu tiên là tiếng Việt (vi, vi-VN): trả trang
+# /unavailable/ thay cho landing. Bot tìm kiếm / quảng cáo không gửi "vi" nên vẫn đọc
+# được trang và chỉ thị noindex. Trang /unavailable/ và favicon được miễn.
+# /assets/ (JS, CSS, ảnh có mã băm) cũng được miễn: Cloudflare lưu cache các file này
+# theo đuôi file, nếu trả HTML cho một khách tiếng Việt thì bản lỗi sẽ bị cache cho
+# mọi khách. Không có HTML của landing thì các file này không dùng được.
+# Bật lại 19/12/2026. Muốn tạm mở: thêm "# " đầu 5 dòng dưới và đổi
+# LANGUAGE_GATE_ENABLED = false trong src/language-gate.js.
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteCond %{REQUEST_URI} !^/unavailable/
+RewriteCond %{REQUEST_URI} !^/(?:favicon-\d+\.png|icon-192\.png|apple-touch-icon\.png|robots\.txt)$
+RewriteCond %{HTTP:Accept-Language} ^\s*vi(?:[-_;,]|$) [NC]
+RewriteRule ^ /unavailable/index.html [L]
+
+# Landing chỉ có một trang: đường dẫn lạ (thường do link quảng cáo gõ sai) về trang chính.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ / [R=302,L]
