@@ -30,7 +30,7 @@ const source = (await readFile(new URL("../src/BookingPage.jsx", import.meta.url
   .replace('import ExperienceSlider from "./components/home/ExperienceSlider.jsx";', "const ExperienceSlider = () => null;")
   .replace('import { whatsappInquiryUrl } from "./data.js";', 'const whatsappInquiryUrl = "https://wa.me/fixture";')
   .replace(/import \{[^}]+\} from "\.\/config\/assets\.js";/, "const bookingDepartureDateIconUrl = '', bookingSupportIconUrl = '', bookingOnTimeIconUrl = '', bookingPaymentIconUrl = '', bookingPrivateCarIconUrl = '', bookingSafeIconUrl = '', catalogBackgroundUrl = '';")
-  .replace('import { getBookingSource } from "./config/booking-source.js";', 'const getBookingSource = () => "RKS001";')
+  .replace('import { getBookingSource } from "./config/booking-source.js";', 'const getBookingSource = () => "HLT001";')
   // Turnstile giả: cấp ngay mã thử (chỉ trong test, không gọi Cloudflare).
   .replace('import Turnstile from "./components/Turnstile.jsx";', 'const Turnstile = ({ onToken, resetKey }) => { React.useEffect(() => { onToken("test-token"); }, [resetKey]); return null; };')
   .replace('from "./config/countries.js"', `from ${fileUrl("../src/config/countries.js")}`)

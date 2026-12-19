@@ -101,13 +101,23 @@ test("GAS saves Multi-day and device without shifting Source or overwriting old 
   const rows = f.sheets.get("Bookings").rows;
   rows[1][16] = "Assigned Driver";
   assert.equal(send({device:"=1+1",journeyType:"Multi-day"}).ok,false);
-  assert.equal(send({device:"Mobile",journeyType:"Multi-day",source:"RKS002"}).ok,true);
+  assert.equal(send({device:"Mobile",journeyType:"Multi-day",source:"HLT002"}).ok,true);
   assert.equal(send({device:"PC",journeyType:"Round Trip"}).ok,true);
   assert.deepEqual(rows[1].slice(15,18),["Status","Device","Source"]);
   assert.equal(rows[2][16],"");
   assert.equal(rows[3][13],"Multi-day");
-  assert.deepEqual(rows[3].slice(15,18),["New","Mobile","RKS002"]);
+  assert.deepEqual(rows[3].slice(15,18),["New","Mobile","HLT002"]);
   assert.equal(rows[4][16],"PC");
+});
+test("GAS Booking ID uses HLT source codes and one daily sequence across sources", async () => {
+  const f = await fixture();
+  const send = (changes) => f.post({...booking,proxySecret:secret,requestId:randomUUID(),...changes});
+  for (const source of ["HLT001","HLT002","RKS003",undefined]) assert.equal(send(source ? {source} : {}).ok,true);
+  const ids = f.sheets.get("Bookings").rows.slice(2).map((row) => row[0]);
+  assert.equal(ids.length,4);
+  ids.forEach((id) => assert.match(id,/^HLT-\d{6}-HLT\d{3}-\d{3}$/));
+  assert.deepEqual(ids.map((id) => id.split("-")[2]),["HLT001","HLT002","HLT003","HLT001"],"old RKS code maps to the same HLT number");
+  assert.deepEqual(ids.map((id) => id.split("-")[3]),["001","002","003","004"],"sequence follows row order for the day");
 });
 
 test("GAS appends context and does not duplicate a retry when IP city changes", async () => {
@@ -135,11 +145,11 @@ test("GAS denies direct writes and deduplicates identical bookings without accep
 
 test("GAS accepts public feedback with a manually entered ID and deduplicates retries without a booking lookup",async () => {
   const f = await fixture();
-  const data = {form:"feedback",bookingId:"HLT-100826-RKS001-001",rating:"5",feedback:"Offline test",proxySecret:secret,requestId:randomUUID()};
+  const data = {form:"feedback",bookingId:"HLT-100826-HLT001-001",rating:"5",feedback:"Offline test",proxySecret:secret,requestId:randomUUID()};
   assert.equal(f.post(data).ok,true);
   assert.equal(f.post(data).ok,true);
   assert.equal(f.sheets.get("Feedback").rows.length,2);
-  assert.deepEqual(f.sheets.get("Feedback").rows[1],["HLT-100826-RKS001-001",5,"Offline test",""]);
+  assert.deepEqual(f.sheets.get("Feedback").rows[1],["HLT-100826-HLT001-001",5,"Offline test",""]);
   assert.equal(f.sheets.has("Bookings"),false,"feedback must not look up/create the bookings sheet");
   assert.equal(f.post({...data,feedback:"Changed content"}).ok,false,"changed payload cannot reuse a request ID");
   assert.equal(f.post({...data,requestId:randomUUID()}).ok,true,"new feedback is not limited to one lifetime submission per ID");
@@ -149,26 +159,26 @@ test("GAS accepts public feedback with a manually entered ID and deduplicates re
 
 test("public feedback still requires the proxy secret and validates input and spreadsheet formulas",async () => {
   const f = await fixture();
-  const fields = {form:"feedback",bookingId:"HLT-100826-RKS001-001",rating:"5",feedback:"Offline test",requestId:randomUUID()};
+  const fields = {form:"feedback",bookingId:"HLT-100826-HLT001-001",rating:"5",feedback:"Offline test",requestId:randomUUID()};
   assert.equal(f.post(fields).ok,false);
-  for (const changes of [{proxySecret:"wrong"},{bookingId:" "},{feedback:" "},{rating:""},{rating:"0"},{rating:"6"},{rating:"1.5"},{feedback:"x".repeat(4001)},{bookingId:"x".repeat(101)},{bookingId:"test"},{bookingId:"HLT-100826-RKS001-01"},{bookingId:"HLT-321326-RKS001-001"},{bookingId:"=HLT-100826-RKS001-001"}]) {
+  for (const changes of [{proxySecret:"wrong"},{bookingId:" "},{feedback:" "},{rating:""},{rating:"0"},{rating:"6"},{rating:"1.5"},{feedback:"x".repeat(4001)},{bookingId:"x".repeat(101)},{bookingId:"test"},{bookingId:"HLT-100826-HLT001-01"},{bookingId:"HLT-321326-HLT001-001"},{bookingId:"=HLT-100826-HLT001-001"}]) {
     assert.equal(f.post({...fields,proxySecret:secret,...changes}).ok,false);
   }
   assert.equal(f.sheets.has("Feedback"),false);
   assert.equal(f.post({...fields,proxySecret:secret,feedback:"=SUM(1,2)"}).ok,true);
-  assert.deepEqual(f.sheets.get("Feedback").rows[1],["HLT-100826-RKS001-001",5,"'=SUM(1,2)",""]);
+  assert.deepEqual(f.sheets.get("Feedback").rows[1],["HLT-100826-HLT001-001",5,"'=SUM(1,2)",""]);
 });
 
 test("public feedback rate limits entered IDs, preserves the global cap and prevents uncertain retries",async () => {
   const f = await fixture();
-  const fields = {form:"feedback",bookingId:"HLT-100826-RKS001-001",rating:"5",feedback:"Offline test",proxySecret:secret};
+  const fields = {form:"feedback",bookingId:"HLT-100826-HLT001-001",rating:"5",feedback:"Offline test",proxySecret:secret};
   for(let i=0;i<5;i++) assert.equal(f.post({...fields,requestId:randomUUID()}).ok,true);
-  assert.equal(f.post({...fields,bookingId:" hlt-100826-rks001-001 ",requestId:randomUUID()}).ok,false);
-  assert.equal(f.post({...fields,bookingId:"HLT-100826-RKS001-002",requestId:randomUUID()}).ok,true);
+  assert.equal(f.post({...fields,bookingId:" hlt-100826-hlt001-001 ",requestId:randomUUID()}).ok,false);
+  assert.equal(f.post({...fields,bookingId:"HLT-100826-HLT001-002",requestId:randomUUID()}).ok,true);
   assert.equal(f.sheets.get("Feedback").rows.length,7);
   const global = await fixture(); global.props.set("FORM_HOURLY_LIMIT","2");
-  for(const bookingId of ["HLT-100826-RKS001-011","HLT-100826-RKS001-012"]) assert.equal(global.post({...fields,bookingId,requestId:randomUUID()}).ok,true);
-  assert.equal(global.post({...fields,bookingId:"HLT-100826-RKS001-013",requestId:randomUUID()}).ok,false);
+  for(const bookingId of ["HLT-100826-HLT001-011","HLT-100826-HLT001-012"]) assert.equal(global.post({...fields,bookingId,requestId:randomUUID()}).ok,true);
+  assert.equal(global.post({...fields,bookingId:"HLT-100826-HLT001-013",requestId:randomUUID()}).ok,false);
   const pending = await fixture();
   const data = {...fields,requestId:randomUUID()};
   pending.context.finishRequest_=()=>{throw new Error("Simulated partial failure");};
@@ -186,7 +196,7 @@ test("public feedback goes through CAPTCHA verification and the protected GAS wr
     assert.equal(options.body.has("feedbackToken"),false);
     return Response.json(f.post(Object.fromEntries(options.body)));
   }});
-  const request = (changes={}) => new Request("https://edge.invalid",{method:"POST",headers:{Origin:"http://localhost:5173","Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({form:"feedback",bookingId:"HLT-100826-RKS001-001",rating:"5",feedback:"Offline test",requestId:randomUUID(),turnstileToken:"offline-token",...changes})});
+  const request = (changes={}) => new Request("https://edge.invalid",{method:"POST",headers:{Origin:"http://localhost:5173","Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({form:"feedback",bookingId:"HLT-100826-HLT001-001",rating:"5",feedback:"Offline test",requestId:randomUUID(),turnstileToken:"offline-token",...changes})});
   assert.equal((await handler(request())).status,200);
   assert.equal(forwarded,1);
   assert.equal(f.sheets.get("Feedback").rows.length,2);
@@ -302,7 +312,7 @@ test("proxy forwards valid error logs without CAPTCHA and rejects anything else"
 test("client error log carries no customer data, queues while offline and flushes once online",async () => {
   const { buildErrorReport, reportFormError, flushFormErrorQueue } = await import("../src/lib/form-error-log.js");
   const store = new Map();
-  const win = { navigator:{userAgent:"iPhone"}, location:{pathname:"/booking/",search:"?src=RKS002&token=secret"},
+  const win = { navigator:{userAgent:"iPhone"}, location:{pathname:"/booking/",search:"?src=HLT002&token=secret"},
     crypto:{randomUUID}, localStorage:{getItem:(k)=>store.get(k) ?? null,setItem:(k,v)=>store.set(k,v),removeItem:(k)=>store.delete(k)} };
   const report = buildErrorReport({form:"booking",category:"server",status:503},win);
   assert.deepEqual(Object.keys(report).sort(),["category","device","form","occurredAt","page","reportId","sourceForm","status"]);
@@ -319,7 +329,7 @@ test("client error log carries no customer data, queues while offline and flushe
   assert.equal(store.size,0);
   assert.equal(sent[0].category,"network");
   assert.equal(await reportFormError(proxyUrl,{form:"feedback",category:"validation"},{win,fetcher}),true);
-  assert.doesNotMatch(JSON.stringify(sent),/secret|RKS002|token/);
+  assert.doesNotMatch(JSON.stringify(sent),/secret|HLT002|token/);
 });
 
 test("submitForm classifies failures for the error log without changing messages",async () => {
@@ -372,10 +382,10 @@ test("GAS rotates the Errors tab instead of going silent when it is full", async
 test("GAS keeps separate hourly caps: public feedback cannot exhaust booking capacity", async () => {
   const f = await fixture(); f.props.set("FEEDBACK_HOURLY_LIMIT","2");
   const feedback = {form:"feedback",rating:"5",feedback:"Offline test",proxySecret:secret};
-  for (const id of ["001","002"]) assert.equal(f.post({...feedback,bookingId:`HLT-100826-RKS001-${id}`,requestId:randomUUID()}).ok,true);
-  assert.equal(f.post({...feedback,bookingId:"HLT-100826-RKS001-003",requestId:randomUUID()}).ok,false,"feedback cap reached");
+  for (const id of ["001","002"]) assert.equal(f.post({...feedback,bookingId:`HLT-100826-HLT001-${id}`,requestId:randomUUID()}).ok,true);
+  assert.equal(f.post({...feedback,bookingId:"HLT-100826-HLT001-003",requestId:randomUUID()}).ok,false,"feedback cap reached");
   assert.equal(f.post({...booking,proxySecret:secret,requestId:randomUUID()}).ok,true,"bookings unaffected");
   const defaults = await fixture();
-  for (let i=1;i<=30;i++) assert.equal(defaults.post({...feedback,bookingId:`HLT-100826-RKS001-${String(i).padStart(3,"0")}`,requestId:randomUUID()}).ok,true);
-  assert.equal(defaults.post({...feedback,bookingId:"HLT-100826-RKS001-099",requestId:randomUUID()}).ok,false,"default feedback cap is 30/hour");
+  for (let i=1;i<=30;i++) assert.equal(defaults.post({...feedback,bookingId:`HLT-100826-HLT001-${String(i).padStart(3,"0")}`,requestId:randomUUID()}).ok,true);
+  assert.equal(defaults.post({...feedback,bookingId:"HLT-100826-HLT001-099",requestId:randomUUID()}).ok,false,"default feedback cap is 30/hour");
 });

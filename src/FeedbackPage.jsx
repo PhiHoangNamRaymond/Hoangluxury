@@ -317,7 +317,7 @@ export default function FeedbackPage() {
     const normalizedBookingId = normalizeBookingId(bookingId);
     if (!isValidBookingId(normalizedBookingId)) {
       logValidation();
-      setSubmission({ state: "error", message: "Please enter the full Booking ID from your confirmation, e.g. HLT-100826-RKS001-001." });
+      setSubmission({ state: "error", message: "Please enter the full Booking ID from your confirmation, e.g. HLT-100826-HLT001-001." });
       bookingIdRef.current?.focus();
       return;
     }
@@ -488,7 +488,7 @@ export default function FeedbackPage() {
                         ref={bookingIdRef}
                         required
                         name="bookingId"
-                        placeholder="e.g. HLT-100826-RKS001-001"
+                        placeholder="e.g. HLT-100826-HLT001-001"
                         autoComplete="off"
                         autoCapitalize="characters"
                         spellCheck="false"
