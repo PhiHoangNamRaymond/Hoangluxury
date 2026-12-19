@@ -1,4 +1,5 @@
-/* Booking ID dạng HLT-<ddMMyy>-RKS<3 số>-<3 số>, ví dụ HLT-100826-RKS001-001.
+/* Booking ID dạng HLT-<ddMMyy>-HLT<3 số>-<3 số>, ví dụ HLT-100826-HLT001-001.
+   Mã cũ dạng HLT-ddMMyy-RKS00x-NNN (trước 19/12/2026) vẫn được nhận để khách cũ gửi Feedback.
    Ô nhập trang Feedback để khách tự gõ, tối đa 21 ký tự, không tự sửa khi đang
    gõ (khách yêu cầu 31/10/2026): đổi giá trị lúc gõ làm con trỏ nhảy về cuối
    trên mobile. Chỉ chuẩn hoá và kiểm tra khi gửi. Cùng quy tắc với
@@ -16,7 +17,7 @@ export function normalizeBookingId(value) {
 }
 
 export function isValidBookingId(value) {
-  const match = /^HLT-(\d{2})(\d{2})\d{2}-RKS\d{3}-\d{3}$/.exec(String(value || "").trim());
+  const match = /^HLT-(\d{2})(\d{2})\d{2}-(?:HLT|RKS)\d{3}-\d{3}$/.exec(String(value || "").trim());
   if (!match) return false;
   const day = Number(match[1]);
   const month = Number(match[2]);

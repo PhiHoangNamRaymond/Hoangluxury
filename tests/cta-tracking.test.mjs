@@ -130,7 +130,7 @@ function bookingPage(html, context, url = "https://hoangluxury.travel/routes/han
 }
 
 test("booking link detection: same-site /booking only", () => {
-  for (const href of ["/booking/", "/booking", "/booking/?src=RKS002", "https://hoangluxury.travel/booking/#form"]) {
+  for (const href of ["/booking/", "/booking", "/booking/?src=HLT002", "https://hoangluxury.travel/booking/#form"]) {
     assert.equal(isBookingHref(href), true, href);
   }
   for (const href of ["/catalog/", "/booking-guide/", "https://evil.test/booking/", "#booking", "https://wa.me/84839779888"]) {

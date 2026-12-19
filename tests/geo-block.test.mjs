@@ -29,7 +29,7 @@ test("visitors from VN, CN, HK, LA, KH, MM are sent to /unavailable/ with no-sto
 
 test("the notice page, its files and static assets are never redirected (no loop, no cached redirects)", () => {
   for (const path of ["/unavailable/", "/unavailable/index.html", "/unavailable/hoang-luxury-travel-official-logo.png",
-    "/assets/index-abc.js", "/assets/index-abc.css", "/favicon-32.png", "/robots.txt", "/sitemap.xml", "/.well-known/acme-challenge/x"]) {
+    "/assets/index-abc.js", "/assets/index-abc.css", "/favicon.ico", "/favicon-32.png", "/favicon-96.png", "/robots.txt", "/sitemap.xml", "/.well-known/acme-challenge/x"]) {
     assert.equal(redirects("VN", path), false, path);
   }
 });

@@ -102,13 +102,13 @@ const HEADER_SCAN_ROWS = 10;
 
 // Mã nguồn khách, ghép vào Booking ID.
 const BOOKING_SOURCE_CODES = {
-  RKS001: "RKS001", // web nội bộ
-  RKS002: "RKS002",
-  RKS003: "RKS003",
-  RKS004: "RKS004",
-  RKS005: "RKS005",
+  HLT001: "HLT001", // web nội bộ
+  HLT002: "HLT002",
+  HLT003: "HLT003",
+  HLT004: "HLT004",
+  HLT005: "HLT005",
 };
-const DEFAULT_BOOKING_SOURCE = "RKS001";
+const DEFAULT_BOOKING_SOURCE = "HLT001";
 
 /* ------------------------------------------------------------------ *
  * Điểm vào
@@ -225,10 +225,10 @@ function formatBookingRow_(sheet, firstRow, rowCount) {
  * Tab Feedback
  * ------------------------------------------------------------------ */
 
-/** Booking ID đúng dạng HLT-ddMMyy-RKS00x-NNN (18 chữ và số), cùng quy tắc với
+/** Booking ID đúng dạng HLT-ddMMyy-HLT00x-NNN (18 chữ và số), cùng quy tắc với
  *  src/lib/booking-id.js: chặn feedback gõ bừa / spam gửi thẳng tới script. */
 function bookingIdValid_(value) {
-  const match = /^HLT-(\d{2})(\d{2})\d{2}-RKS\d{3}-\d{3}$/.exec(value);
+  const match = /^HLT-(\d{2})(\d{2})\d{2}-(?:HLT|RKS)\d{3}-\d{3}$/.exec(value);
   if (!match) return false;
   const day = Number(match[1]);
   const month = Number(match[2]);
@@ -470,23 +470,27 @@ function ensureHeaders_(sheet, headerRow, headers) {
 }
 
 /* ------------------------------------------------------------------ *
- * Booking ID: HLT-ddMMyy-RKS00x-NNN
+ * Booking ID: HLT-ddMMyy-HLT00x-NNN
  * ------------------------------------------------------------------ */
 
 function createBookingId_(sheet, headerRow, date, source) {
   const timezone = Session.getScriptTimeZone() || "Asia/Ho_Chi_Minh";
   const datePart = Utilities.formatDate(date, timezone, "ddMMyy");
-  const prefix = "HLT-" + datePart + "-" + source + "-";
-  return prefix + padBookingSequence_(nextBookingSequence_(sheet, headerRow, prefix));
+  const datePrefix = "HLT-" + datePart + "-";
+  return datePrefix + source + "-" + padBookingSequence_(nextBookingSequence_(sheet, headerRow, datePrefix));
 }
 
 function resolveBookingSource_(value) {
   const code = String(value || "").trim().toUpperCase();
+  // Mã cũ RKS00x (trước 19/12/2026) đổi sang HLT00x cùng số.
+  if (/^RKS\d{3}$/.test(code)) return BOOKING_SOURCE_CODES["HLT" + code.slice(3)] || DEFAULT_BOOKING_SOURCE;
   return BOOKING_SOURCE_CODES[code] || DEFAULT_BOOKING_SOURCE;
 }
 
-/** Số thứ tự chạy riêng theo từng ngày và từng mã nguồn. */
-function nextBookingSequence_(sheet, headerRow, prefix) {
+/** Số thứ tự chạy theo từng ngày, chung mọi mã nguồn (đổi 19/12/2026): đơn thứ
+ *  mấy trong ngày trên Sheet thì mang số đó, ví dụ HLT-191226-HLT001-001 rồi
+ *  HLT-191226-HLT002-002. Tính cả ID mã cũ RKS00x của cùng ngày. */
+function nextBookingSequence_(sheet, headerRow, datePrefix) {
   const lastRow = sheet.getLastRow();
   if (lastRow <= headerRow) return 1;
 
@@ -495,8 +499,8 @@ function nextBookingSequence_(sheet, headerRow, prefix) {
 
   for (let i = 0; i < values.length; i += 1) {
     const id = String(values[i][0] || "").trim();
-    if (id.indexOf(prefix) !== 0) continue;
-    const sequence = parseInt(id.slice(prefix.length), 10);
+    if (id.indexOf(datePrefix) !== 0) continue;
+    const sequence = parseInt(id.slice(id.lastIndexOf("-") + 1), 10);
     if (!isNaN(sequence) && sequence > highest) highest = sequence;
   }
 

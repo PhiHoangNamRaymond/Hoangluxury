@@ -44,7 +44,7 @@ async function fill(input,value) {
   });
 }
 async function fillFeedback(host) {
-  await fill(host.querySelector('input[name="bookingId"]'),"hlt 100826 rks001 001");
+  await fill(host.querySelector('input[name="bookingId"]'),"hlt 100826 hlt001 001");
   await fill(host.querySelector('textarea[name="experience"]'),"A comfortable journey.");
   await act(async () => host.querySelector('input[name="rating"][value="5"]').click());
 }
@@ -79,7 +79,7 @@ test("public Feedback opens from navigation without autofill and submits manual 
         assert.equal(calls.length,1);
         assert.equal(calls[0].url,proxyUrl);
         assert.equal(calls[0].fields.form,"feedback");
-        assert.equal(calls[0].fields.bookingId,"HLT-100826-RKS001-001","typed ID is normalised to the confirmation format");
+        assert.equal(calls[0].fields.bookingId,"HLT-100826-HLT001-001","typed ID is normalised to the confirmation format");
         assert.equal(calls[0].fields.rating,"5");
         assert.equal(calls[0].fields.feedback,"A comfortable journey.");
         assert.equal(calls[0].fields.turnstileToken,"offline-token");
@@ -156,7 +156,7 @@ test("public Feedback leaves the Booking ID as typed, keeps the caret and only r
     assert.equal(input.value,"HLT-1008","the entered text stays for the guest to correct");
     await fill(input,"HLT-10082");
     assert.equal(host.querySelector('[role="alert"]'),null,"editing clears the submit error");
-    await fill(input,"HLT100826RKS001001999");
+    await fill(input,"HLT100826HLT001001999");
     await submit();
     assert.equal(calls,0,"extra characters are rejected, not cut off");
     assert.match(host.textContent,/full Booking ID/);
@@ -189,7 +189,7 @@ test("failed public Feedback keeps entered data and retries with the same reques
     assert.equal(calls.length,1);
     assert.match(host.textContent,/We could not send your feedback/);
     assert.equal(host.querySelector('[role="dialog"]'),null,"failed acknowledgement never shows a success popup");
-    assert.equal(host.querySelector('input[name="bookingId"]').value,"hlt 100826 rks001 001");
+    assert.equal(host.querySelector('input[name="bookingId"]').value,"hlt 100826 hlt001 001");
     assert.equal(host.querySelector('textarea[name="experience"]').value,"A comfortable journey.");
     assert.equal(button.disabled,true,"failed request resets CAPTCHA, not entered data");
     await verify(host);

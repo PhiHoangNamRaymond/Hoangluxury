@@ -8,7 +8,7 @@ function fixture(path = '/') {
     <a id="contact" href="tel:123">123</a><a href="/album"><img id="photo" src="/photo.webp"></a>
     <input id="phone" value="123"><textarea id="notes">My trip</textarea>
     <div id="editor" contenteditable="true">Editing</div>
-    <p id="booking-id" data-allow-copy>HLT-301026-RKS001-001</p></main></div>
+    <p id="booking-id" data-allow-copy>HLT-301026-HLT001-001</p></main></div>
     <p id="outside">Outside app</p>`, { url: `https://hoangluxury.travel${path}` });
   const doc = dom.window.document;
   const fire = (id, type) => {

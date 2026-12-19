@@ -87,7 +87,7 @@ export default function Footer({ whatsappHref = whatsappUrl } = {}) {
                 <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />
                 <circle cx="12" cy="9" r="2.4" />
               </svg>
-              Duplex Villa 6-8 SP Hanoi, Viet Nam
+              Noi Bai International Airport (HAN), Hanoi, Vietnam
             </span>
             <a
               href="https://www.youtube.com/@HoangLuxuryTravel"
@@ -187,7 +187,7 @@ export default function Footer({ whatsappHref = whatsappUrl } = {}) {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
-              <span>Duplex Villa 6-8 SP Hanoi, Viet Nam</span>
+              <span>Noi Bai International Airport (HAN), Hanoi, Vietnam</span>
             </div>
 
             <a

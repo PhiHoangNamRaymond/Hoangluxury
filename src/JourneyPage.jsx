@@ -288,6 +288,10 @@ export default function JourneyPage({ slug }) {
   const originIcon = journeyIconBySlug[journey.originIconSlug] || journeyPickupIconUrl;
 
   // 4 lựa chọn dịch vụ; nội dung điểm đến thay đổi theo từng trang tuyến.
+  // Tuyến đi 2 chiều là chính (Hạ Long, Cát Bà, Pù Luông: popularOption "round-trip")
+  // đặt Most Popular ở thẻ Round Trip, tô xanh navy (yêu cầu 19/12/2026); tuyến khác
+  // giữ thẻ gói nhiều ngày xanh đậm như cũ.
+  const roundTripPopular = journey.popularOption === "round-trip";
   const journeyOptions = [
     {
       icon: "car",
@@ -297,6 +301,7 @@ export default function JourneyPage({ slug }) {
     {
       icon: "roundTrip",
       title: "Round Trip",
+      featured: roundTripPopular,
       lines: [
         `${originLabel} → ${journey.name}`,
         `${journey.name} → ${originLabel}`,
@@ -306,7 +311,7 @@ export default function JourneyPage({ slug }) {
       icon: "calendar",
       // Tuyến Hanoi to… lấy tên gói bán chính trong bảng giá (2N1Đ / 3N2Đ / 4N3Đ).
       title: journey.packageTitle || "4 Days 3 Nights",
-      featured: true,
+      featured: !roundTripPopular,
       lines: ["Round-trip transfers included", "Private car & driver throughout your stay"],
     },
     {
@@ -525,7 +530,7 @@ export default function JourneyPage({ slug }) {
               <div className="hlt-journey-options-grid">
                 {journeyOptions.map((option, index) => (
                   <article
-                    className={`hlt-journey-option${option.featured ? " is-featured" : ""}`}
+                    className={`hlt-journey-option${option.featured ? " is-featured" : ""}${option.featured && roundTripPopular ? " is-navy" : ""}`}
                     key={option.title}
                   >
                     {option.featured && <span className="hlt-journey-option-badge">Most Popular</span>}

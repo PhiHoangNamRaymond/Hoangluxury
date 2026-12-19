@@ -1,0 +1,6 @@
+# Landing page quảng cáo Sa Pa – Hạ Long.
+# KHÔNG chặn bot ở đây: bot phải đọc được trang mới thấy chỉ thị noindex
+# (meta robots + X-Robots-Tag), và bot quảng cáo (AdsBot-Google, OAI-AdsBot…)
+# cần vào trang để xét duyệt. Không khai báo sitemap.
+User-agent: *
+Allow: /
