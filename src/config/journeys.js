@@ -254,7 +254,7 @@ export const journeys = {
   "ninh-binh": {
     name: "Ninh Binh",
     titleAccent: "TO NINH BINH",
-    ...privateTransferPage("Ninh Binh", "1.5 – 2 hours", [2_500_000, 4_750_000, "2 Days 1 Night", 4_750_000]),
+    ...privateTransferPage("Ninh Binh", "1.5 – 2 hours", [2_500_000, 4_750_000, "2 Days 1 Night", 5_800_000]),
     seoTitle: "Hanoi To Ninh Binh Private Transfer | Hoang Luxury Travel",
     metaDescription: "Book a Hanoi to Ninh Binh private transfer with Hoang Luxury Travel. Enjoy a comfortable private car, no shared passengers and flexible payments.",
     leadIn:
@@ -268,9 +268,10 @@ export const journeys = {
     badgeIcon: "mountain",
   },
   "ha-long": {
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
     name: "Ha Long",
     titleAccent: "TO HA LONG",
-    ...privateTransferPage("Ha Long", "2.5 – 3 hours", [2_800_000, 5_300_000, "2 Days 1 Night", 5_300_000]),
+    ...privateTransferPage("Ha Long", "2.5 – 3 hours", [2_800_000, 5_300_000, "2 Days 1 Night", 6_300_000]),
     seoTitle: "Hanoi To Halong Bay Private Transfer | Hoang Luxury Travel",
     metaDescription: "Hanoi to Halong Bay private car with pickup and drop-off at your location. Professional drivers, save time and all-inclusive pricing.",
     leadIn:
@@ -284,6 +285,7 @@ export const journeys = {
     badgeIcon: "bay",
   },
   "cat-ba": {
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
     name: "Cat Ba",
     titleAccent: "TO CAT BA",
     ...privateTransferPage("Cat Ba", "3.5 – 4.5 hours", [3_000_000, 5_700_000, "3 Days 2 Nights", 7_500_000]),
@@ -366,6 +368,7 @@ export const journeys = {
   /* ----- Tuyến mới: Pu Luong và các tuyến nối tỉnh -----
      Quãng đường và thời gian đã được chủ xe xác nhận ngày 10/10/2026. */
   "pu-luong": {
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
     name: "Pu Luong",
     titleAccent: "TO PU LUONG",
     ...privateTransferPage("Pu Luong", "4 – 5 hours", [2_900_000, 5_500_000, "3 Days 2 Nights", 7_300_000]),

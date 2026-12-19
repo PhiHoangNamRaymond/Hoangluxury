@@ -41,6 +41,8 @@ export function FleetSpecIcon({ spec }) {
 
 export default function Fleet() {
   const [routesRef, routesNear] = useNearViewport();
+  // Bản đồ trượt từ trái vào khi đã vào khung nhìn ~20% (yêu cầu 19/12/2026).
+  const [mapRef, mapInView] = useNearViewport({ rootMargin: "0px 0px -20% 0px" });
   return (
     <section id="fleet" className="hlt-section hlt-fleet">
       <div className="hlt-container">
@@ -81,7 +83,7 @@ export default function Fleet() {
             aria-hidden="true"
           />
 
-          <figure className="hlt-route-map hlt-route-map--full-vietnam">
+          <figure className={`hlt-route-map hlt-route-map--full-vietnam hlt-route-map--slide${mapInView ? " is-in" : ""}`} ref={mapRef}>
             {/* One full-country map for PC and mobile (requested 2026-10-31). */}
             <picture className="hlt-route-map-artwork">
               <img

@@ -30,6 +30,10 @@ RewriteRule ^ https://hoangluxury.travel%{REQUEST_URI} [R=301,L]
 
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
 RewriteRule ^(?:src|api|supabase|google-apps-script|tests|scripts|node_modules|backups|credentials|secrets)(?:/|$) - [F,L,NC]
+# Website tĩnh, không dùng PHP: bot dò WordPress (POST /xmlrpc.php, wp-login…) bị chặn 403,
+# kể cả khi trên hosting còn sót file .php của website cũ (18/12/2026).
+RewriteRule (?:\.php\d?|\.phtml)$ - [F,L,NC]
+RewriteRule ^(?:wp-admin|wp-includes|wp-content|wp-json)(?:/|$) - [F,L,NC]
 
 # Chặn theo quốc gia (yêu cầu chủ website 25/11/2026): khách từ Việt Nam, Trung Quốc,
 # Hồng Kông, Lào, Campuchia, Myanmar được chuyển tới trang thông báo /unavailable/.

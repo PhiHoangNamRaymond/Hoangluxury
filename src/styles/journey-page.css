@@ -3175,3 +3175,11 @@ img.hlt-journey-point-icon {
     border-radius: 50%;
   }
 }
+
+/* Thẻ Most Popular màu xanh navy: Round Trip của các tuyến đi 2 chiều là chính
+   (Hạ Long, Cát Bà, Pù Luông — popularOption trong config/journeys.js, 19/12/2026). */
+.hlt-journey-option.is-featured.is-navy {
+  border-color: var(--jr-gold);
+  background: #13233f;
+  box-shadow: 0 14px 30px rgba(10, 22, 48, .32);
+}

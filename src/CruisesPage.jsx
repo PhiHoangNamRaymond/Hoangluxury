@@ -12,7 +12,7 @@ import couplesGold from "../assets/cruise-icons/halong-bay-couples-cruise-icon-h
 import familyGold from "../assets/cruise-icons/family-cruise-icon-private-car-hoang-luxury-travel.png";
 import luxuryGold from "../assets/cruise-icons/private-transfer-luxury-cruise-experience-icon-halong-bay.png";
 import scenicGold from "../assets/cruise-icons/hoang-luxury-travel-halong-bay-scenic-cruise-icon.png";
-import preferenceWave from "../assets/cruise-icons/preference-gold-wave.png";
+import preferenceWave from "../assets/cruise-icons/hoang-luxury-travel-private-transfer-halong-bay-cruise-icon.png";
 import preferenceBackground from "../assets/opt/halong-bay-sunset-landscape-hoang-luxury-travel.jpg";
 import finalCtaBackground from "../assets/opt/halong-bay-sunset-private-transfer-hoang-luxury-travel.png";
 import experienceLotus from "../assets/cruise-icons/experience-gold-lotus.png";
