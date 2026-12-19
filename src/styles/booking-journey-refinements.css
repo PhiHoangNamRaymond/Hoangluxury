@@ -840,3 +840,17 @@ section.hlt-booking-showcase-footer.hlt-journey-cta + footer.hlt-footer.hlt-foot
     width: max-content;
   }
 }
+
+/* Địa chỉ footer nằm trên 1 dòng (yêu cầu 19/12/2026): "Viet Nam" viết tắt "VN".
+   PC từ 1180px giữ 1 dòng (1180–1439px chữ nhỏ 1px để không chạm vạch kẻ dọc);
+   dưới 1180px cột quá hẹp nên cho xuống dòng để không đè Privacy Policy.
+   Footer điện thoại (.hlt-footer-mobile-*) đủ rộng cho 1 dòng. */
+@media (min-width: 1180px) {
+  .hlt-footer.hlt-footer-compact .hlt-footer-contact .hlt-footer-address {
+    white-space: nowrap !important;
+    overflow-wrap: normal;
+  }
+}
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .hlt-footer.hlt-footer-compact .hlt-footer-contact .hlt-footer-address { font-size: 14px; }
+}

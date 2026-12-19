@@ -148,7 +148,7 @@ export const intercityTransfers = [
   {
     id: "ha-long",
     title: "Sapa – Ha Long",
-    price: 6_300_000,
+    price: 6_700_000,
     unit: "Per one-way transfer",
     routeKey: "sapa-to-ha-long",
   },
@@ -218,7 +218,7 @@ const cityTransferPage = (origin, destination, travelTime) => ({
 const sapaJourney = {
   name: "Sapa",
   titleAccent: "TO SAPA",
-  ...privateTransferPage("Sapa", "5 – 5.5 hours", [3_900_000, 7_400_000, "3 Days 2 Nights", 9_200_000]),
+  ...privateTransferPage("Sapa", "5 – 5.5 hours", [4_300_000, 8_200_000, "3 Days 2 Nights", 10_000_000]),
   seoTitle: "Hanoi To Sapa Private Transfer | Hoang Luxury Travel",
   metaDescription: "Private car service from Hanoi/ Noi Bai Airport to Sapa. Enjoy door-to-door service, flexible stops and 24/7 support. Hotline (+84) 839779888",
   leadIn:
@@ -238,7 +238,7 @@ export const journeys = {
   "ha-giang": {
     name: "Ha Giang",
     titleAccent: "TO HA GIANG",
-    ...privateTransferPage("Ha Giang", "5 – 5.5 hours", [3_700_000, 7_000_000, "4 Days 3 Nights", 10_400_000]),
+    ...privateTransferPage("Ha Giang", "5 – 5.5 hours", [4_100_000, 7_800_000, "4 Days 3 Nights", 11_400_000]),
     seoTitle: "Hanoi To Ha Giang Private Transfer | Hoang Luxury Travel",
     metaDescription: "Travel from Hanoi to Ha Giang by private car with luxury service at Hoang Luxury Travel. 100% private, professional driver, late-model vehicles and get 24/7 WhatsApp support.",
     leadIn:
@@ -254,7 +254,7 @@ export const journeys = {
   "ninh-binh": {
     name: "Ninh Binh",
     titleAccent: "TO NINH BINH",
-    ...privateTransferPage("Ninh Binh", "1.5 – 2 hours", [2_500_000, 4_750_000, "2 Days 1 Night", 5_800_000]),
+    ...privateTransferPage("Ninh Binh", "1.5 – 2 hours", [2_500_000, 4_800_000, "2 Days 1 Night", 5_800_000]),
     seoTitle: "Hanoi To Ninh Binh Private Transfer | Hoang Luxury Travel",
     metaDescription: "Book a Hanoi to Ninh Binh private transfer with Hoang Luxury Travel. Enjoy a comfortable private car, no shared passengers and flexible payments.",
     leadIn:
@@ -268,7 +268,7 @@ export const journeys = {
     badgeIcon: "mountain",
   },
   "ha-long": {
-    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip (cùng màu xanh như các trang khác, 19/12/2026)
     name: "Ha Long",
     titleAccent: "TO HA LONG",
     ...privateTransferPage("Ha Long", "2.5 – 3 hours", [2_800_000, 5_300_000, "2 Days 1 Night", 6_300_000]),
@@ -285,7 +285,7 @@ export const journeys = {
     badgeIcon: "bay",
   },
   "cat-ba": {
-    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip (cùng màu xanh như các trang khác, 19/12/2026)
     name: "Cat Ba",
     titleAccent: "TO CAT BA",
     ...privateTransferPage("Cat Ba", "3.5 – 4.5 hours", [3_000_000, 5_700_000, "3 Days 2 Nights", 7_500_000]),
@@ -304,7 +304,7 @@ export const journeys = {
   "cao-bang": {
     name: "Cao Bang",
     titleAccent: "TO CAO BANG",
-    ...privateTransferPage("Cao Bang", "6 – 6.5 hours", [3_700_000, 7_000_000, "3 Days 2 Nights", 8_800_000]),
+    ...privateTransferPage("Cao Bang", "6 – 6.5 hours", [4_100_000, 7_800_000, "3 Days 2 Nights", 9_600_000]),
     seoTitle: "Hanoi To Cao Bang Private Transfer | Hoang Luxury Travel",
     metaDescription: "Hanoi to Cao Bang private transfer with Hoang Luxury Travel. Know your vehicle and driver before departure, with reliable pickup at the agreed time.",
     leadIn:
@@ -320,7 +320,7 @@ export const journeys = {
   "mu-cang-chai": {
     name: "Mu Cang Chai",
     titleAccent: "TO MU CANG CHAI",
-    ...privateTransferPage("Mu Cang Chai", "6 – 6.5 hours", [3_800_000, 7_200_000, "3 Days 2 Nights", 9_000_000]),
+    ...privateTransferPage("Mu Cang Chai", "6 – 6.5 hours", [4_200_000, 8_000_000, "3 Days 2 Nights", 9_800_000]),
     seoTitle: "Hanoi To Mu Cang Chai Private Transfer | Hoang Luxury Travel",
     metaDescription: "Enjoy the scenery on your Hanoi to Mu Cang Chai private car journey. Add photo stops along the way and make the mountain drive part of your experience.",
     leadIn:
@@ -368,7 +368,7 @@ export const journeys = {
   /* ----- Tuyến mới: Pu Luong và các tuyến nối tỉnh -----
      Quãng đường và thời gian đã được chủ xe xác nhận ngày 10/10/2026. */
   "pu-luong": {
-    popularOption: "round-trip", // Most Popular ở thẻ Round Trip, màu navy (19/12/2026)
+    popularOption: "round-trip", // Most Popular ở thẻ Round Trip (cùng màu xanh như các trang khác, 19/12/2026)
     name: "Pu Luong",
     titleAccent: "TO PU LUONG",
     ...privateTransferPage("Pu Luong", "4 – 5 hours", [2_900_000, 5_500_000, "3 Days 2 Nights", 7_300_000]),

@@ -82,12 +82,12 @@ export default function Footer({ whatsappHref = whatsappUrl } = {}) {
               </svg>
               info@hoangluxury.travel
             </a>
-            <span>
+            <span className="hlt-footer-address">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />
                 <circle cx="12" cy="9" r="2.4" />
               </svg>
-              Noi Bai International Airport (HAN), Hanoi, Vietnam
+              Noi Bai International Airport Ha Noi VN
             </span>
             <a
               href="https://www.youtube.com/@HoangLuxuryTravel"
@@ -187,7 +187,7 @@ export default function Footer({ whatsappHref = whatsappUrl } = {}) {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
               </div>
-              <span>Noi Bai International Airport (HAN), Hanoi, Vietnam</span>
+              <span className="hlt-footer-address">Noi Bai International Airport Ha Noi VN</span>
             </div>
 
             <a

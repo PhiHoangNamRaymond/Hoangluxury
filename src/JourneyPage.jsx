@@ -530,7 +530,7 @@ export default function JourneyPage({ slug }) {
               <div className="hlt-journey-options-grid">
                 {journeyOptions.map((option, index) => (
                   <article
-                    className={`hlt-journey-option${option.featured ? " is-featured" : ""}${option.featured && roundTripPopular ? " is-navy" : ""}`}
+                    className={`hlt-journey-option${option.featured ? " is-featured" : ""}`}
                     key={option.title}
                   >
                     {option.featured && <span className="hlt-journey-option-badge">Most Popular</span>}

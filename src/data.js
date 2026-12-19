@@ -21,7 +21,7 @@ export const whatsappPhotoHalfDayUrl = whatsappLink("Hello Hoang Luxury Travel, 
 export const whatsappPhotoFullDayUrl = whatsappLink("Hello Hoang Luxury Travel, I'd like to inquire about a full-day photo shoot.");
 
 export const catalogUrl = safeCatalogUrl(import.meta.env.VITE_CATALOG_URL,
-  "https://drive.google.com/file/d/1fBS9u5C7WoZeOARIQ8PAFPcAy-6ohEyl/view?usp=drive_link");
+  "https://drive.google.com/file/d/1EUGHFbLj4p4roxvBz1nqJu-CHqFoJEpz/view?usp=drive_link");
 export const catalogPageUrl = "/catalog/";
 export const feedbackPageUrl = "/feedback/";
 export const aboutPageUrl = "/about-us/";
@@ -228,5 +228,5 @@ export const bookingRows = [
   ["Route", "Noi Bai Airport - Sapa hotels"],
   ["Vehicle", "Limo Lux"],
   ["Service", "Private Transfer"],
-  ["Total Price", "3.900.000 VND"],
+  ["Total Price", "4.300.000 VND"],
 ];
