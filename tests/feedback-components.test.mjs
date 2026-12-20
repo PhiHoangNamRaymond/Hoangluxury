@@ -46,7 +46,9 @@ async function fill(input,value) {
 async function fillFeedback(host) {
   await fill(host.querySelector('input[name="bookingId"]'),"hlt 100826 hlt001 001");
   await fill(host.querySelector('textarea[name="experience"]'),"A comfortable journey.");
-  await act(async () => host.querySelector('input[name="rating"][value="5"]').click());
+  // Bấm lại sao đang chọn sẽ bỏ chọn, nên chỉ bấm khi 5 sao chưa được chọn.
+  const five = host.querySelector('input[name="rating"][value="5"]');
+  if (!five.checked) await act(async () => five.click());
 }
 async function verify(host) {
   await act(async () => host.querySelector("[data-fixture-captcha]").click());
@@ -326,5 +328,30 @@ test("Feedback pushes hlt_feedback_submit once per confirmed feedback and never 
   } finally {
     await act(async () => root.unmount());
     globalThis.fetch = originalFetch;
+  }
+});
+
+test("clicking the selected star again clears the rating, including 1 star",async () => {
+  window.history.replaceState(null,"","/feedback/");
+  document.body.innerHTML='<div id="root"></div>';
+  const host = document.getElementById("root");
+  const root = createRoot(host);
+  const star = (v) => host.querySelector(`input[name="rating"][value="${v}"]`);
+  const selected = () => host.querySelectorAll(".hlt-feedback-rating label.is-selected").length;
+  try {
+    await act(async () => root.render(React.createElement(FeedbackPage)));
+    await act(async () => star(1).click());
+    assert.equal(selected(),1);
+    await act(async () => star(1).click());
+    assert.equal(selected(),0);
+    assert.equal(host.querySelector('input[name="rating"]:checked'),null);
+    await act(async () => star(4).click());
+    assert.equal(selected(),4);
+    await act(async () => star(2).click());
+    assert.equal(selected(),2,"another star still switches normally");
+    await act(async () => star(2).click());
+    assert.equal(selected(),0);
+  } finally {
+    await act(async () => root.unmount());
   }
 });

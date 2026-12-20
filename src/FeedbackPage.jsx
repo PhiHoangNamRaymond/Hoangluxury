@@ -515,6 +515,10 @@ export default function FeedbackPage() {
                             value={value}
                             checked={rating === value}
                             onChange={() => { setRating(value); clearSubmitError(); }}
+                            // Bấm lại đúng sao đang chọn thì bỏ chọn (về 0 sao). Radio
+                            // đã chọn không phát onChange nên phải bắt ở onClick; khách
+                            // báo 20/12/2026 không tắt được 1 sao.
+                            onClick={() => { if (rating === value) { setRating(0); clearSubmitError(); } }}
                           />
                           <svg viewBox="0 0 48 48" aria-hidden="true">
                             <path d="m24 4.5 5.9 12 13.2 1.9-9.5 9.3 2.2 13.1L24 34.6l-11.8 6.2 2.2-13.1-9.5-9.3 13.2-1.9L24 4.5Z" />
