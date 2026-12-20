@@ -203,14 +203,14 @@ export const services = [
 export const fleet = [
   {
     image: "limoLux",
-    name: "Limo Lux",
-    alt: "White Limo LUX Hoang Luxury Travel private car viewed from the front and side",
+    name: "Limo G-Lux",
+    alt: "White Limo G-Lux Hoang Luxury Travel private car viewed from the front and side",
     specs: ["6 Seats", "Comfort", "Spacious"],
   },
   {
     image: "limoGreen",
-    name: "Limo Prime",
-    alt: "Front view of the Hoang Luxury Travel white Limo Prime vehicle for private transfers",
+    name: "Limo G-Prime",
+    alt: "Front view of the Hoang Luxury Travel white Limo G-Prime vehicle for private transfers",
     specs: ["6 Seats", "Premium", "Executive"],
   },
   {
@@ -226,7 +226,7 @@ export const bookingRows = [
   ["WhatsApp", "+971 501234567"],
   ["Flight", "VN1222  |  23 July 2026  |  16:30"],
   ["Route", "Noi Bai Airport - Sapa hotels"],
-  ["Vehicle", "Limo Lux"],
+  ["Vehicle", "Limo G-Lux"],
   ["Service", "Private Transfer"],
   ["Total Price", "4.300.000 VND"],
 ];

@@ -37,7 +37,7 @@ test("Home renders the requested SEO heading hierarchy and matching metadata", a
       "Airport Transfer", "Long-Distance Private Transfer",
       "Custom Private Trip", "Business & Partner Transfer",
     ]);
-    assert.deepEqual(headings(".hlt-fleet-card h3"), ["Limo Lux", "Limo Prime", "VF9 Luxury"]);
+    assert.deepEqual(headings(".hlt-fleet-card h3"), ["Limo G-Lux", "Limo G-Prime", "VF9 Luxury"]);
     assert.deepEqual(headings(".hlt-route-card h3"), [
       "Sapa", "Halong", "Ninh Binh", "Ha Giang", "Cat Ba", "Cao Bang",
       "Moc Chau", "Mu Cang Chai", "Ta Xua",

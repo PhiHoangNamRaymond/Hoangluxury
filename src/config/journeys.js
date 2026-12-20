@@ -134,7 +134,7 @@ const privateTransferPage = (destination, travelTime, [oneWay, roundTrip, packag
   heroFacts: {
     route: [`Hanoi / Noi Bai Airport ↔ ${destination}`, "Available in both directions"],
     time: [`Approx. ${travelTime}`, "Depending on traffic"],
-    vehicle: ["Limo Lux", "Clean & Spacious"],
+    vehicle: ["Limo G-Lux", "Clean & Spacious"],
     rates: ["Transparent All-Inclusive Pricing", "Cash & Card"],
   },
 });
@@ -202,7 +202,7 @@ const cityTransferPage = (origin, destination, travelTime) => ({
   heroFacts: {
     route: [`${origin} ↔ ${destination}`, "Available in both directions"],
     time: [`Approx. ${travelTime}`, "Depending on traffic"],
-    vehicle: ["Limo Lux", "Clean & Spacious"],
+    vehicle: ["Limo G-Lux", "Clean & Spacious"],
     rates: ["Transparent All-Inclusive Pricing", "Cash & Card"],
   },
   leadIn:

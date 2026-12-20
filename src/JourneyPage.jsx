@@ -245,7 +245,7 @@ export default function JourneyPage({ slug }) {
   const facts = [
     [journeyFactIcons.route, "Route", heroFacts?.route[0] || `Hanoi to ${journey.name},`, heroFacts?.route[1] || journey.distance],
     [journeyFactIcons.time, "Time", heroFacts?.time[0] || journey.duration, heroFacts?.time[1] || journey.durationNote],
-    [journeyFactIcons.vehicle, "Vehicle", heroFacts?.vehicle[0] || "Limo Lux / Limo Prime /", heroFacts?.vehicle[1] || "VIP Luxury"],
+    [journeyFactIcons.vehicle, "Vehicle", heroFacts?.vehicle[0] || "Limo G-Lux / Limo G-Prime /", heroFacts?.vehicle[1] || "VIP Luxury"],
     [journeyFactIcons.rates, "Rates", heroFacts?.rates[0] || "Transparent All-Inclusive Pricing", heroFacts?.rates[1] || "Cash & Card"],
   ];
 

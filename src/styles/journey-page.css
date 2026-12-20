@@ -2828,14 +2828,16 @@ img.hlt-journey-point-icon {
     padding: 9px 4px 10px;
   }
 
+  /* Tên xe luôn một dòng ("Limo G-Prime" từng bị xuống dòng ở máy 360px, 20/12/2026) */
   .hlt-journey-vehicles .hlt-fleet-card h3 {
     margin-bottom: 7px;
-    font-size: 13px;
-    letter-spacing: .06em;
+    font-size: clamp(10.5px, 3.4vw, 13px);
+    letter-spacing: .03em;
+    white-space: nowrap;
   }
 
   /* Thông số cả 3 thẻ thẳng mép trái, cùng một lề lấy theo dòng dài nhất
-     "Recommended" của thẻ Limo Lux (khách yêu cầu 28/10/2026). */
+     "Recommended" của thẻ Limo G-Lux (khách yêu cầu 28/10/2026). */
   .hlt-journey-vehicles .hlt-fleet-specs {
     display: grid;
     justify-content: start;
