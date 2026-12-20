@@ -64,7 +64,19 @@
         {
           "type": "header",
           "key": "accept-language",
-          "value": "^\\s*[vV][iI](?:[-_;,].*)?$"
+          "value": "^\\s*(?:[vV][iI]|[zZ][hH]|[lL][oO]|[kK][mM]|[mM][yY])(?:[-_;,].*)?$"
+        }
+      ],
+      "destination": "/unavailable/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!unavailable/|assets/|favicon-|icon-192|apple-touch-icon|robots\\.txt).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(CN|LA|KH|MM)$"
         }
       ],
       "destination": "/unavailable/",

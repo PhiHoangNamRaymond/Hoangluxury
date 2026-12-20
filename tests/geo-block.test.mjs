@@ -15,16 +15,16 @@ const redirects = (country, path) => conds.every(([, variable, negate, pattern])
   return negate ? !match : match;
 });
 
-test("visitors from VN, CN, HK, LA, KH, MM are sent to /unavailable/ with no-store; others are not", () => {
+test("visitors from VN, CN, HK, LA, KH, MM, KP are sent to /unavailable/ with no-store; others are not", () => {
   assert.ok(ruleIndex > 0, "rule present");
   assert.match(lines[ruleIndex], /\[R=302,L,E=HLT_GEO_BLOCK:1\]/);
   assert.match(htaccess, /Header always set Cache-Control "no-store" env=HLT_GEO_BLOCK/);
-  for (const country of ["VN", "CN", "HK", "LA", "KH", "MM", "vn"]) {
+  for (const country of ["VN", "CN", "HK", "LA", "KH", "MM", "KP", "vn"]) {
     for (const path of ["/", "/routes/hanoi-to-sapa-private-transfer/", "/booking/", "/admin/", "/index.html"]) {
       assert.equal(redirects(country, path), true, `${country} ${path}`);
     }
   }
-  for (const country of ["US", "DE", "SG", "TH", "JP", "AU", "", "XX"]) assert.equal(redirects(country, "/"), false, country);
+  for (const country of ["US", "DE", "SG", "TH", "JP", "AU", "KR", "", "XX"]) assert.equal(redirects(country, "/"), false, country);
 });
 
 test("the notice page, its files and static assets are never redirected (no loop, no cached redirects)", () => {

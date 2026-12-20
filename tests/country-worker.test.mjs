@@ -8,8 +8,8 @@ function request(country, path = '/', method = 'GET', headers = {}) {
   Object.defineProperty(req, 'cf', { value: { country } });
   return req;
 }
-test('all six blocked countries cannot request pages, admin, assets or form routes', async () => {
-  for (const country of ['VN', 'CN', 'HK', 'LA', 'KH', 'MM']) {
+test('all seven blocked countries cannot request pages, admin, assets or form routes', async () => {
+  for (const country of ['VN', 'CN', 'HK', 'LA', 'KH', 'MM', 'KP']) {
     for (const path of ['/', '/booking/', '/admin/', '/assets/app.js', '/api/forms']) {
       const result = await handleCountryRequest(request(country, path), () => assert.fail('Origin must not be called'));
       assert.equal(result.status, 403);

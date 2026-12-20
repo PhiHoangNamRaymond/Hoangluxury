@@ -43,18 +43,20 @@ RewriteBase /
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
 RewriteRule ^(?:src|scripts|node_modules|wp-admin|wp-includes|wp-content|wp-json)(?:/|$) - [F,L,NC]
 
-# Chặn khách có ngôn ngữ trình duyệt ưu tiên là tiếng Việt (vi, vi-VN): trả trang
-# /unavailable/ thay cho landing. Bot tìm kiếm / quảng cáo không gửi "vi" nên vẫn đọc
+# Chặn khách có ngôn ngữ trình duyệt ưu tiên là tiếng Việt, Trung, Lào, Khmer, Miến Điện
+# (vi, zh, lo, km, my; thêm 4 ngôn ngữ sau 20/12/2026) hoặc ở Trung Quốc, Lào, Campuchia,
+# Myanmar (CF-IPCountry, cần Cloudflare Proxied): trả trang /unavailable/ thay cho landing. Bot tìm kiếm / quảng cáo không gửi "vi" nên vẫn đọc
 # được trang và chỉ thị noindex. Trang /unavailable/ và favicon được miễn.
 # /assets/ (JS, CSS, ảnh có mã băm) cũng được miễn: Cloudflare lưu cache các file này
 # theo đuôi file, nếu trả HTML cho một khách tiếng Việt thì bản lỗi sẽ bị cache cho
 # mọi khách. Không có HTML của landing thì các file này không dùng được.
-# Bật lại 19/12/2026. Muốn tạm mở: thêm "# " đầu 5 dòng dưới và đổi
+# Bật lại 19/12/2026. Muốn tạm mở: thêm "# " đầu 6 dòng dưới và đổi
 # LANGUAGE_GATE_ENABLED = false trong src/language-gate.js.
 RewriteCond %{REQUEST_URI} !^/assets/
 RewriteCond %{REQUEST_URI} !^/unavailable/
 RewriteCond %{REQUEST_URI} !^/(?:favicon-\d+\.png|icon-192\.png|apple-touch-icon\.png|robots\.txt)$
-RewriteCond %{HTTP:Accept-Language} ^\s*vi(?:[-_;,]|$) [NC]
+RewriteCond %{HTTP:Accept-Language} ^\s*(?:vi|zh|lo|km|my)(?:[-_;,]|$) [NC,OR]
+RewriteCond %{HTTP:CF-IPCountry} ^(CN|LA|KH|MM)$ [NC]
 RewriteRule ^ /unavailable/index.html [L]
 
 # Landing chỉ có một trang: đường dẫn lạ (thường do link quảng cáo gõ sai) về trang chính.

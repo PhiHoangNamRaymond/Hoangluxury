@@ -36,12 +36,20 @@ RewriteRule (?:\.php\d?|\.phtml)$ - [F,L,NC]
 RewriteRule ^(?:wp-admin|wp-includes|wp-content|wp-json)(?:/|$) - [F,L,NC]
 
 # Chặn theo quốc gia (yêu cầu chủ website 25/11/2026): khách từ Việt Nam, Trung Quốc,
-# Hồng Kông, Lào, Campuchia, Myanmar được chuyển tới trang thông báo /unavailable/.
+# Hồng Kông, Lào, Campuchia, Myanmar, Triều Tiên (thêm 20/12/2026) được chuyển tới
+# trang thông báo /unavailable/.
 # CF-IPCountry do Cloudflare gắn: cần đám mây cam (Proxied) và IP Geolocation bật.
 # Chỉ chuyển trang (đường dẫn không có đuôi file hoặc .html); file tĩnh (.js, .css,
 # ảnh…) không chuyển để Cloudflare không lưu nhầm lệnh chuyển cho khách nước khác.
 # Không chừa /admin: team ở Việt Nam dùng VPN. Form /api/forms do Cloudflare Worker xử lý.
-RewriteCond %{HTTP:CF-IPCountry} ^(VN|CN|HK|LA|KH|MM)$ [NC]
+RewriteCond %{HTTP:CF-IPCountry} ^(VN|CN|HK|LA|KH|MM|KP)$ [NC]
+RewriteCond %{REQUEST_URI} !^/unavailable(?:/|$)
+RewriteCond %{REQUEST_URI} (^[^.]*$|\.html?$) [NC]
+RewriteRule ^ /unavailable/ [R=302,L,E=HLT_GEO_BLOCK:1]
+
+# Chặn theo ngôn ngữ ưu tiên đầu tiên của trình duyệt (20/12/2026): tiếng Việt, Trung,
+# Lào, Khmer, Miến Điện (Burmese). Cùng trang thông báo, cùng điều kiện đường dẫn.
+RewriteCond %{HTTP:Accept-Language} ^\s*(?:vi|zh|lo|km|my)(?:[-_;,]|$) [NC]
 RewriteCond %{REQUEST_URI} !^/unavailable(?:/|$)
 RewriteCond %{REQUEST_URI} (^[^.]*$|\.html?$) [NC]
 RewriteRule ^ /unavailable/ [R=302,L,E=HLT_GEO_BLOCK:1]
