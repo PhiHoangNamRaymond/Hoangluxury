@@ -1,4 +1,4 @@
-# Landing page Sa Pa – Hạ Long (tên miền: chưa có)
+# Landing page Sa Pa – Hạ Long (vn.hoangluxurytravel.com/halong/)
 
 Bản sao của `landing-sapa/` (trạng thái 19/12/2026), đổi sang tuyến `sapa-to-ha-long`
 trong `src/config/journeys.js` của website chính: giá 1 chiều (intercityTransfers), ảnh
@@ -20,12 +20,13 @@ Việt (**hiện đang TẠM TẮT**, xem `src/language-gate.js`).
 cd landing-halong
 npm run dev
 npm run build
-npm run release   # ZIP vào ../releases/landing-halong/<thời điểm>/
+npm run release   # bản Hostinger (/halong/), ZIP vào ../releases/landing-halong/<thời điểm>/
 ```
 
 ## Trước khi chạy thật
 
-1. Chọn tên miền, rồi điền vào `scripts/package-hostinger.mjs` (domain) và các ghi chú.
-2. Thêm origin tên miền đó vào `FORMS_ALLOWED_ORIGINS` của Worker `hlt-booking-forms`
+1. Tên miền: `vn.hoangluxurytravel.com/halong/` (chốt 20/12/2026). Giải nén ZIP vào
+   `domains/hoangluxurytravel.com/public_html/vn/halong/`. Cách build thư mục con: xem README của landing-sapa.
+2. Thêm origin `https://vn.hoangluxurytravel.com` vào `FORMS_ALLOWED_ORIGINS` của Worker `hlt-booking-forms`
    và vào hostname của widget Turnstile; nếu không, form sẽ không gửi được.
 3. Bật lại chặn tiếng Việt (3 chỗ, ghi trong `src/language-gate.js`).

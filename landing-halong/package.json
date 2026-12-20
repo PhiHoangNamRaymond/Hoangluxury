@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Ads landing page Sapa - Ha Long (noindex). Domain TBD.",
+  "description": "Ads landing page Sapa - Ha Long for https://vn.hoangluxurytravel.com/halong/ (noindex).",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/check-build.mjs",
     "preview": "vite preview",
-    "release": "npm run build && node scripts/package-hostinger.mjs"
+    "build:hostinger": "node scripts/build-hostinger.mjs",
+    "release": "node scripts/build-hostinger.mjs && node scripts/package-hostinger.mjs"
   }
 }

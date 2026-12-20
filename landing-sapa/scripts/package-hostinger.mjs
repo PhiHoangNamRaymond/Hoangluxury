@@ -1,5 +1,5 @@
 // Đóng gói landing-sapa/dist thành ZIP để tải lên Hostinger (File Manager), giải nén
-// thẳng vào domains/hoangluxurytravel.com/public_html/vn/. Dựa trên
+// thẳng vào domains/hoangluxurytravel.com/public_html/vn/sapa/ (vn.hoangluxurytravel.com/sapa/). Dựa trên
 // scripts/package-hostinger.mjs của website chính; mỗi lần tạo thư mục mới trong
 // releases/landing-sapa/ ở gốc repo (đã có trong .gitignore), không ghi đè bản cũ.
 import { execFileSync } from 'node:child_process';
@@ -11,8 +11,12 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const dist = resolve(root, 'dist');
-const title = 'Landing Sapa vn.hoangluxurytravel.com';
+import { LANDING_BASE, LANDING_URL } from './build-hostinger-config.mjs';
+const title = `Landing Sapa vn.hoangluxurytravel.com-${LANDING_BASE.replaceAll('/', '')}`;
 if (process.platform !== 'win32') throw new Error('This packager uses Windows ZIP support. Build and ZIP the contents of dist, including .htaccess, on your platform.');
+// Chỉ đóng gói bản build bằng scripts/build-hostinger.mjs (đường dẫn có tiền tố thư mục),
+// không đóng gói nhầm bản Vercel chạy ở gốc tên miền.
+if (!(await readFile(resolve(dist, '.htaccess'), 'utf8')).startsWith('# BẢN HOSTINGER: ' + LANDING_URL)) throw new Error('dist/ không phải bản Hostinger. Chạy npm run release (build-hostinger) thay vì npm run build.');
 for (const required of ['index.html', '.htaccess', 'robots.txt', 'unavailable/index.html']) {
   if (!(await stat(resolve(dist, required))).isFile()) throw new Error(`Missing build file: ${required}. Run npm run build first.`);
 }
@@ -57,8 +61,8 @@ if (!Array.isArray(entries) || entries.some(name => name.includes('\\')) ||
 }
 const count = entries.length;
 const bytes = await readFile(archive);
-const manifest = { title, domain: 'https://vn.hoangluxurytravel.com', createdAt: new Date().toISOString(), fileCount: count,
+const manifest = { title, domain: LANDING_URL, createdAt: new Date().toISOString(), fileCount: count,
   archiveBytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
-  upload: 'Extract the ZIP contents directly inside domains/hoangluxurytravel.com/public_html/vn/. Do not upload the source repository or env files.' };
+  upload: `Extract the ZIP contents directly inside domains/hoangluxurytravel.com/public_html/vn${LANDING_BASE}. Do not upload the source repository or env files.` };
 await writeFile(resolve(output, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(JSON.stringify({ archive, fileCount: count, megabytes: (bytes.length / 1024 / 1024).toFixed(1), sha256: manifest.sha256 }, null, 2));

@@ -1,5 +1,6 @@
-# Landing page quảng cáo Sa Pa – Hạ Long (tên miền: chưa có)
-# Thư mục trên Hostinger: domains/hoangluxurytravel.com/public_html/vn/
+# Landing page quảng cáo Sa Pa – Hạ Long: https://vn.hoangluxurytravel.com/halong/ (bản Hostinger)
+# Thư mục trên Hostinger: domains/hoangluxurytravel.com/public_html/vn/halong/
+# Luật viết cho gốc "/"; scripts/build-hostinger.mjs đổi sang /halong/ khi build bản Hostinger.
 # File này chỉ dùng cho landing, không liên quan .htaccess của website chính.
 
 DirectoryIndex index.html

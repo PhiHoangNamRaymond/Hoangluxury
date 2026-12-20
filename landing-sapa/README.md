@@ -1,4 +1,4 @@
-# Landing page Hà Nội – Sa Pa (vn.hoangluxurytravel.com)
+# Landing page Hà Nội – Sa Pa (vn.hoangluxurytravel.com/sapa/)
 
 Landing page cho quảng cáo, dựng từ thiết kế trang
 `/routes/hanoi-to-sapa-private-transfer/` của website chính. Đây là project build
@@ -14,7 +14,7 @@ từ `../src` và `../assets`, nên giá, ảnh và giao diện luôn khớp tra
   trang /booking/ hay /catalog/).
 - Header và footer có cùng giao diện với website chính. Menu header dẫn tới các mục
   trên chính trang này. Footer dẫn tới website chính bằng link tuyệt đối.
-- Link quảng cáo có thể mở form ngay: `https://vn.hoangluxurytravel.com/#request-availability`.
+- Link quảng cáo có thể mở form ngay: `https://vn.hoangluxurytravel.com/sapa/#request-availability`.
 
 ## SEO và quyền truy cập
 
@@ -35,15 +35,21 @@ cd landing-sapa
 cp .env.example .env      # điền VITE_FORMS_PROXY_URL, VITE_TURNSTILE_SITE_KEY
 npm run dev               # http://localhost:5173
 npm run build             # tạo dist/ và kiểm tra noindex, robots, .htaccess
-npm run release           # build rồi đóng ZIP vào ../releases/landing-sapa/<thời điểm>/
+npm run release           # build bản Hostinger (/sapa/) rồi đóng ZIP vào ../releases/landing-sapa/<thời điểm>/
 ```
 
 ## Tải lên Hostinger
 
+Một tên miền cho 2 landing, chia theo thư mục (chủ website chốt 20/12/2026):
+`vn.hoangluxurytravel.com/sapa/` (landing này) và `vn.hoangluxurytravel.com/halong/`.
+`npm run release` build bằng `scripts/build-hostinger.mjs`: đường dẫn JS, CSS, ảnh, trang Zalo
+và luật .htaccess đều có tiền tố `/sapa/` (cấu hình ở `scripts/build-hostinger-config.mjs`).
+`npm run build` vẫn là bản Vercel chạy ở gốc tên miền; đừng đóng gói bản đó.
+
 1. Chạy `npm run release`.
-2. Trên hPanel → File Manager, mở `domains/hoangluxurytravel.com/public_html/vn/`.
-3. Sao lưu nội dung cũ (nếu có), tải ZIP lên rồi giải nén ngay trong thư mục `vn/`.
-   Phải có `index.html`, `.htaccess`, `robots.txt`, `assets/` và `unavailable/` nằm trực tiếp trong `vn/`.
+2. Trên hPanel → File Manager, mở `domains/hoangluxurytravel.com/public_html/vn/`, tạo thư mục `sapa`.
+3. Sao lưu nội dung cũ (nếu có), tải ZIP lên rồi giải nén ngay trong thư mục `vn/sapa/`.
+   Phải có `index.html`, `.htaccess`, `robots.txt`, `assets/` và `unavailable/` nằm trực tiếp trong `vn/sapa/`.
 4. Không tải lên `src/`, `.env`, `node_modules/` hay mã nguồn.
 
 ## Việc cần làm ngoài code, để form gửi được

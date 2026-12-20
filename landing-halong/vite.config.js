@@ -11,7 +11,9 @@ export default defineConfig({
   root: here,
   envDir: here,
   publicDir: "public",
-  base: "/",
+  // "/" cho Vercel (gốc tên miền). Bản Hostinger build bằng scripts/build-hostinger.mjs,
+  // đặt LANDING_BASE="/halong/" vì landing nằm ở vn.hoangluxurytravel.com/halong/.
+  base: process.env.LANDING_BASE || "/",
   build: {
     outDir: "dist",
     emptyOutDir: true,

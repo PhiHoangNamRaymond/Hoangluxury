@@ -14,7 +14,10 @@
 // khoá "redirects" trong vercel.json.
 export const LANGUAGE_GATE_ENABLED = true;
 
-export const unavailablePath = "/unavailable/";
+// Bản Vercel chạy ở gốc tên miền ("/"); bản Hostinger chạy trong thư mục con
+// (vn.hoangluxurytravel.com/sapa/ hoặc /halong/), Vite đặt BASE_URL theo LANDING_BASE lúc build.
+const baseUrl = (import.meta.env && import.meta.env.BASE_URL) || "/";
+export const unavailablePath = `${baseUrl}unavailable/`;
 
 export function isBlockedBrowserLanguage(nav) {
   const primary = (nav?.languages && nav.languages[0]) || nav?.language || "";
