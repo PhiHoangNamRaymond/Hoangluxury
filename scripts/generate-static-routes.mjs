@@ -27,7 +27,11 @@ import { renderRoute } from "./render-route.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = resolve(projectRoot, "dist");
-const shell = await readFile(resolve(distDir, "index.html"), "utf8");
+const homeShell = await readFile(resolve(distDir, "index.html"), "utf8");
+// Lệnh tải trước ảnh slide đầu chỉ dành cho trang chủ (dist/index.html); các trang
+// khác dùng shell đã bỏ dòng đó.
+const homeHeroPreload = /\s*<link rel="preload" as="image"[^>]*data-home-hero[^>]*>/;
+const shell = homeShell.replace(homeHeroPreload, "");
 const origin = "https://hoangluxury.travel";
 
 const routes = [

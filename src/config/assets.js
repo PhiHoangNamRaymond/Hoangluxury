@@ -21,7 +21,7 @@ import heroBannerUrl from "../../assets/opt/home-banner.jpg";
 import heroConvoyMountainUrl from "../../assets/opt/hoang-luxury-travel-private-car-convoy-mountain-road.jpg";
 /* Banner trang chủ (slide 1, 3, 4, 5 thay bằng bộ ảnh 24/10/2026; slide 2 giữ
    nguyên). Ảnh 5 đã cắt nhẹ mép dưới/phải để bỏ dấu ngôi sao của ảnh gốc. */
-import heroSapaDriveUrl from "../../assets/opt/hoang-luxury-travel-private-car.jpg";
+import heroSapaDriveUrl from "../../assets/opt/hoang-luxury-travel-private-car.webp";
 import heroMuCangChaiConvoyUrl from "../../assets/opt/hoang-luxury-travel-fleet-from-hanoi-to-sapa.jpg";
 import heroOperationsTeamUrl from "../../assets/opt/hoang-luxury-travel-support-team.jpg";
 import heroReceptionDeskUrl from "../../assets/opt/hoang-luxury-travel-office-reception.jpg";
@@ -62,15 +62,15 @@ import cruiseExpKayakingUrl from "../../assets/opt/halong-bay-cruise-kayaking-ex
 import cruiseCtaSunsetUrl from "../../assets/halong-bay-cruise-booking-banner.jpg";
 
 /* Original Gold Sketch Icons for Homepage (Popular Transfer Routes) */
-import routeCaoBangArtUrl from "../../assets/opt/hanoi-cao-bang-private-car.webp";
-import routeCatBaArtUrl from "../../assets/opt/hanoi-cat-ba-private-transfer.webp";
-import routeHaGiangArtUrl from "../../assets/opt/hanoi-ha-giang-private-car.webp";
-import routeHaLongArtUrl from "../../assets/opt/hanoi-ha-long-private-car.webp";
-import routeMocChauArtUrl from "../../assets/opt/hanoi-moc-chau-private-transfer.webp";
-import routeMuCangChaiArtUrl from "../../assets/opt/hanoi-mu-cang-chai-private-car.webp";
-import routeNinhBinhArtUrl from "../../assets/opt/hanoi-ninh-binh-private-transfer.webp";
-import routeSaPaArtUrl from "../../assets/opt/hanoi-sapa-private-transfer.webp";
-import routeTaXuaArtUrl from "../../assets/opt/hanoi-ta-xua-private-transfer.webp";
+import routeCaoBangArtUrl from "../../assets/opt/route-art/hanoi-cao-bang-private-car-400.webp";
+import routeCatBaArtUrl from "../../assets/opt/route-art/hanoi-cat-ba-private-transfer-400.webp";
+import routeHaGiangArtUrl from "../../assets/opt/route-art/hanoi-ha-giang-private-car-400.webp";
+import routeHaLongArtUrl from "../../assets/opt/route-art/hanoi-ha-long-private-car-400.webp";
+import routeMocChauArtUrl from "../../assets/opt/route-art/hanoi-moc-chau-private-transfer-400.webp";
+import routeMuCangChaiArtUrl from "../../assets/opt/route-art/hanoi-mu-cang-chai-private-car-400.webp";
+import routeNinhBinhArtUrl from "../../assets/opt/route-art/hanoi-ninh-binh-private-transfer-400.webp";
+import routeSaPaArtUrl from "../../assets/opt/route-art/hanoi-sapa-private-transfer-400.webp";
+import routeTaXuaArtUrl from "../../assets/opt/route-art/hanoi-ta-xua-private-transfer-400.webp";
 
 /* Full Artwork Photos for Journeys Catalog Page (/journeys/) */
 import journeyCaoBangImgUrl from "../../assets/opt/hanoi-to-cao-bang-waterfalls.jpg";
@@ -93,9 +93,9 @@ import journeyCarIconUrl from "../../assets/clean-new-private-car-icon.png";
 /* Ảnh banner riêng cho từng trang cung đường (đặt tên theo điểm đến) */
 /* Ba tuyến tới Sapa (Hanoi / Ha Long / Ninh Binh to Sapa) dùng chung một ảnh banner,
    tên file theo khách (29/10/2026). */
-import bannerSapaUrl from "../../assets/opt/journey-banners/hoang-luxury-travel-private-transfer-to-sapa.jpg";
+import bannerSapaUrl from "../../assets/opt/journey-banners/hoang-luxury-travel-private-transfer-to-sapa.webp";
 /* Hanoi to Ha Long và Sapa to Ha Long dùng chung một ảnh banner, tên file theo khách (29/10/2026). */
-import bannerHaLongUrl from "../../assets/opt/journey-banners/private-car-to-halong-bay-hoang-luxury-travel.jpg";
+import bannerHaLongUrl from "../../assets/opt/journey-banners/private-car-to-halong-bay-hoang-luxury-travel.webp";
 /* Hanoi to Ninh Binh và Sapa to Ninh Binh dùng chung một ảnh banner, tên file theo khách (29/10/2026). */
 import bannerNinhBinhUrl from "../../assets/opt/journey-banners/hoang-luxury-travel-private-transfer-to-ninh-binh.jpg";
 /* Hanoi to Ha Giang và Sapa to Ha Giang dùng chung một ảnh banner, tên file theo khách (29/10/2026). */
@@ -1028,7 +1028,8 @@ export const whyIconImages = {
   price: whyPricingIconUrl,
 };
 
-/* 9 sketch icons for Homepage (Fleet.jsx / Curated Journeys) */
+/* 9 sketch icons for Homepage (Fleet.jsx / Curated Journeys). Bản 400×300 (hiển thị tối đa
+   124×82, 20/12/2026, PageSpeed) thay ảnh 900×675. */
 export const routeArtwork = [
   routeSaPaArtUrl,
   routeHaLongArtUrl,
