@@ -1182,3 +1182,21 @@
     -webkit-hyphens: none;
   }
 }
+
+/* Nút gửi bị khoá (chưa qua ô kiểm tra Cloudflare) phải trông xám rõ ràng: trước đây
+   chỉ mờ nhẹ nên khách mobile tưởng bấm không ăn (20/12/2026). */
+.hlt-feedback-form button[type="submit"]:disabled {
+  color: #f4f1ea;
+  background: #b9b3a8;
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.hlt-feedback-form .hlt-form-verify-hint {
+  margin: 8px 0 0;
+  color: #6b6459;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}

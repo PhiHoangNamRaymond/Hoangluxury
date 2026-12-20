@@ -492,6 +492,10 @@ export default function BookingPage() {
               <a href={whatsappInquiryUrl} target="_blank" rel="noopener noreferrer" {...waCta("booking_form", "whatsapp_booking_form")}>Chat via WhatsApp</a>
             </div>
           </div>
+          {/* Nút khoá tới khi ô kiểm tra Cloudflare qua: nhắc rõ lý do (khách mobile báo 20/12/2026). */}
+          {bookingEndpoint && !turnstileToken && submission.state !== "loading" && (
+            <p className="hlt-form-verify-hint">Please complete the security check above to enable the Request a Quote button.</p>
+          )}
           {submission.message && submission.state !== "success" && <p className={`hlt-book-status is-${submission.state}`} role="status" aria-live="polite">{submission.message}</p>}
           <p className="hlt-book-secure">Your information is secure and will only be used to process your booking.</p>
         </form>

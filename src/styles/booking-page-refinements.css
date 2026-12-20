@@ -721,3 +721,28 @@
   }
 }
 
+
+/* Nút gửi bị khoá (chưa qua ô kiểm tra Cloudflare) phải trông xám rõ ràng: trước đây
+   chỉ mờ nhẹ nên khách mobile tưởng bấm không ăn (20/12/2026). */
+.hlt-book-actions button:disabled {
+  color: #f4f1ea;
+  background: #b9b3a8;
+  filter: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.hlt-book-form .hlt-form-verify-hint {
+  margin: 8px 0 0;
+  color: #6b6459;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Mobile: nút gửi chỉ có ở bước 5 nên dòng nhắc cũng chỉ hiện ở bước 5. */
+@media (max-width: 780px) {
+  .hlt-book-form:not([data-current-step="5"]) .hlt-form-verify-hint {
+    display: none;
+  }
+}

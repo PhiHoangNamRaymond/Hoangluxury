@@ -552,6 +552,11 @@ export default function FeedbackPage() {
                 <button type="submit" disabled={submission.state === "loading" || submission.state === "success" || !turnstileToken || !feedbackEndpoint}>
                   {submission.state === "loading" ? "Sending…" : "Send Feedback"}
                 </button>
+                {/* Nút khoá tới khi ô kiểm tra Cloudflare qua; khách mobile báo bấm "không
+                    tương tác được" (20/12/2026) nên nhắc rõ lý do ngay dưới nút. */}
+                {feedbackEndpoint && !turnstileToken && submission.state !== "loading" && submission.state !== "success" && (
+                  <p className="hlt-form-verify-hint">Please complete the security check above to enable this button.</p>
+                )}
 
                 {submission.message && submission.state !== "success" && (
                   <p
