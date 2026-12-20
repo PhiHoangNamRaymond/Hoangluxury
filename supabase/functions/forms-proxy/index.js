@@ -7,6 +7,14 @@ const productionOrigins = "https://hoangluxury.travel,https://www.hoangluxury.tr
 const message = "Unable to process request. Please contact us via WhatsApp.";
 const validEndpoint = (value) => /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(value || "");
 
+/* Ngôn ngữ ưu tiên đầu tiên của trình duyệt, lấy từ header Accept-Language (cột R
+   "Browser language", 20/12/2026). Chỉ nhận mã BCP 47 gọn như "en-US"; giá trị lạ
+   thành chuỗi rỗng. Không nhận giá trị do trang gửi lên. */
+export function browserLanguage(header = "") {
+  const first = String(header).split(",")[0].split(";")[0].trim().replace(/_/g, "-");
+  return /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8}){0,3}$/.test(first) && first.length <= 35 ? first : "";
+}
+
 export function browserName(agent = "") {
   if (/Edg(?:e|A|iOS)?\//i.test(agent)) return "Edge";
   if (/OPR\/|Opera|OPiOS\//i.test(agent)) return "Opera";
@@ -99,10 +107,11 @@ export function createFormsHandler({ endpoint, proxySecret, turnstileSecret, all
       if (result.success !== true || result.action !== form || result.hostname !== new URL(origin).hostname) return respond(400);
       data.delete("turnstileToken");
       // Never accept browser-supplied location or browser labels as authoritative.
-      for (const key of ["browser", "ipCity", "ipRegion", "ipCountry", "locationSource"]) data.delete(key);
+      for (const key of ["browser", "browserLanguage", "ipCity", "ipRegion", "ipCountry", "locationSource"]) data.delete(key);
       if (form === "booking") {
         const geo = visitorLocation?.(request) || {};
         data.set("browser", browserName(request.headers.get("User-Agent") || ""));
+        data.set("browserLanguage", browserLanguage(request.headers.get("Accept-Language") || ""));
         data.set("ipCity", locationText(geo.city));
         data.set("ipRegion", locationText(geo.region));
         data.set("ipCountry", locationText(geo.country));
