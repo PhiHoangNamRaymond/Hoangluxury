@@ -1011,7 +1011,7 @@
    Ảnh núi và lớp phủ của dải CTA (absolute, z-index âm) được neo vào khung bọc
    .lp-cta-footer thay cho section, nên phủ kín cả phần footer bên dưới. Footer
    trong suốt, không tranh ruộng bậc thang, dưới QR là chữ thay cho nút.
-   Mobile (<=600px) giữ thiết kế cũ. */
+   Mobile (<=600px) có khối riêng ở cuối file (mẫu mobile, 20/12/2026). */
 .lp-footer-qr-caption { display: none; }
 
 @media (min-width: 601px) {
@@ -1087,5 +1087,134 @@
   .lp-cta-footer {
     min-height: calc(100vh - 72px);
     min-height: calc(100svh - 72px);
+  }
+}
+
+/* ---------- Mobile: CTA + footer chung một nền núi (mẫu mobile, 20/12/2026) ----------
+   Như bản PC: ảnh núi phủ cả khung .lp-cta-footer, footer trong suốt. 3 bước xếp
+   dọc (số vàng trái, tiêu đề + mô tả phải, vạch vàng nối giữa các số), nút vàng
+   một dòng, vạch kẻ vàng, logo nằm ngang, bỏ tranh ruộng bậc thang, QR và nút Chat. */
+@media (max-width: 600px) {
+  .lp-cta-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0b1d17;
+  }
+  .lp-cta-footer > section.hlt-booking-showcase-footer.hlt-journey-cta.hlt-journey-cta-route {
+    position: static !important;
+    isolation: auto;
+    overflow: visible;
+    background-color: transparent !important;
+  }
+  .lp-cta-footer .hlt-journey-cta-route-inner { padding: 34px 0 28px; }
+
+  .lp-cta-footer .hlt-journey-cta-steps {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-width: 330px;
+    margin: 24px auto 0;
+  }
+  .lp-cta-footer .hlt-journey-cta-step {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 54px;
+    padding-left: 76px;
+    text-align: left;
+  }
+  .lp-cta-footer .hlt-journey-cta-step .hlt-journey-cta-step-heading {
+    display: block;
+    margin: 0;
+    text-align: left;
+  }
+  .lp-cta-footer .hlt-journey-cta-step-num {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 60px;
+    transform: translateY(-50%);
+    font-size: 48px;
+    line-height: 1;
+    text-align: center;
+  }
+  .lp-cta-footer .hlt-journey-cta-step .hlt-journey-cta-step-title {
+    display: block;
+    color: #f3e7cc;
+    font-family: "Cormorant", Georgia, "Times New Roman", serif !important;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .05em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+  .lp-cta-footer .hlt-journey-cta-step small {
+    display: block;
+    margin-top: 3px;
+    color: #fff;
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+  /* Mũi tên ngang thành vạch vàng dọc nối số trên với số dưới. */
+  .lp-cta-footer .hlt-journey-cta-arrow {
+    position: relative;
+    display: block;
+    width: 60px;
+    height: 22px;
+    padding: 0;
+  }
+  .lp-cta-footer .hlt-journey-cta-arrow svg { display: none; }
+  .lp-cta-footer .hlt-journey-cta-arrow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    bottom: 3px;
+    width: 1px;
+    background: rgba(214, 174, 92, .85);
+  }
+
+  .lp-cta-footer .hlt-journey-cta-route-actions { margin-top: 26px; }
+  .lp-cta-footer .hlt-journey-cta-route .hlt-journey-cta-route-actions .hlt-btn,
+  .lp-cta-footer .hlt-journey-cta-route-actions .hlt-btn {
+    min-height: 54px;
+    border-radius: 10px;
+    font-size: clamp(14px, 4.3vw, 17px);
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+
+  .lp-cta-footer .lp-footer { position: static; overflow: visible; background: transparent; }
+  .lp-cta-footer .lp-footer-main {
+    position: static;
+    margin: 0 16px;
+    border-top: 1px solid rgba(197, 161, 90, .6);
+  }
+  .lp-cta-footer .lp-footer-art,
+  .lp-cta-footer .lp-footer-contact { display: none; }
+  .lp-cta-footer .lp-footer-brand { padding: 24px 0 0; }
+  .lp-cta-footer .lp-footer-logo {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+  .lp-cta-footer .lp-footer-logo img { width: 50px; height: 50px; }
+  .lp-cta-footer .lp-footer-wordmark { align-items: flex-start; }
+  .lp-cta-footer .lp-footer-wordmark strong { font-size: 26px; }
+  .lp-cta-footer .lp-footer-wordmark span { margin-top: 2px; font-size: 12px; }
+  .lp-cta-footer .lp-footer-brand p { margin: 16px auto 0; max-width: 19em; font-size: 17px; }
+  .lp-cta-footer .lp-footer-bottom { background: transparent; }
+  .lp-cta-footer .lp-footer-bottom-inner {
+    gap: 8px;
+    padding: 18px 0 24px;
+    border-top: 0;
+    font-size: 15px;
   }
 }
